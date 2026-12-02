@@ -791,7 +791,8 @@
           /* Trigger Dock */
           .cn-dock {
             position: fixed;
-            z-index: 45;
+            z-index: var(--cn-dock-z, 2147483640);
+            isolation: isolate;
           }
           .cn-dock--bottom-right {
             right: 18px;
@@ -1009,7 +1010,8 @@
           .cn-backdrop {
             position: fixed;
             inset: 0;
-            z-index: 99999;
+            z-index: var(--cn-backdrop-z, 2147483647);
+            isolation: isolate;
             display: flex;
             flex-direction: column;
             align-items: center;

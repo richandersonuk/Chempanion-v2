@@ -886,6 +886,7 @@ export default function App() {
       <chempanion-network
         current="chempanion.uk"
         position={currentApplet === 'dashboard' ? 'bottom-right' : 'modal-only'}
+        style={{ '--cn-dock-z': 45 }}
       ></chempanion-network>
     </div>
   );
