@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "hubTitle": "CHEMpanion Network",
+  "hubSubtitle": "Connected Chemistry Suite",
+  "sites": [
+    {
+      "id": "chempanion",
+      "symbol": "Ch",
+      "atomicNumber": "01",
+      "name": "CHEMpanion",
+      "subtitle": "A-Level Suite",
+      "description": "Interactive WJEC AS & A2 problem generators, mechanisms, Data Booklet & calculator.",
+      "url": "https://chempanion.uk",
+      "hosts": ["chempanion.uk", "www.chempanion.uk"],
+      "color": "#326fa0",
+      "glow": "#60a5fa",
+      "bondOrder": 2
+    },
+    {
+      "id": "gcse-chempanion",
+      "symbol": "Gc",
+      "atomicNumber": "02",
+      "name": "CHEMpanion GCSE",
+      "subtitle": "GCSE Suite",
+      "description": "Structured GCSE Chemistry practice applets, equations & exam revision.",
+      "url": "https://gcse.chempanion.uk",
+      "hosts": ["gcse.chempanion.uk"],
+      "color": "#0d9488",
+      "glow": "#2dd4bf",
+      "bondOrder": 1
+    },
+    {
+      "id": "the-alchemix",
+      "symbol": "Al",
+      "atomicNumber": "03",
+      "name": "The Alchemix",
+      "subtitle": "Chemistry Hub",
+      "description": "Chemistry resources, visualisations, articles & classroom tools.",
+      "url": "https://the.alchemix.uk",
+      "hosts": ["the.alchemix.uk", "alchemix.uk", "www.alchemix.uk"],
+      "color": "#7c3aed",
+      "glow": "#a78bfa",
+      "bondOrder": 2
+    },
+    {
+      "id": "games-alchemix",
+      "symbol": "Gm",
+      "atomicNumber": "04",
+      "name": "Alchemix Games",
+      "subtitle": "Chemistry Arcade",
+      "description": "Interactive chemistry games including Mechanism Maestro & Electron Configs.",
+      "url": "https://games.alchemix.uk",
+      "hosts": ["games.alchemix.uk"],
+      "color": "#d97706",
+      "glow": "#fbbf24",
+      "bondOrder": 1
+    },
+    {
+      "id": "gridcraft",
+      "symbol": "Gr",
+      "atomicNumber": "05",
+      "name": "GridCraft",
+      "subtitle": "Grid Challenges",
+      "description": "Interactive chemistry grid puzzles, deduction boards & revision challenges.",
+      "url": "https://gridcraft.chempanion.uk",
+      "hosts": ["gridcraft.chempanion.uk"],
+      "color": "#059669",
+      "glow": "#34d399",
+      "bondOrder": 1
+    }
+  ]
+}
