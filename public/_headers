@@ -1,0 +1,7 @@
+/network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/network-widget.js
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
