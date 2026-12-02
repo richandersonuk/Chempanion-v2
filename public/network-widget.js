@@ -743,7 +743,7 @@
       if (!site) {
         readout.innerHTML = `
           <div class="cn-readout-empty">
-            Select any atom in the molecule to launch a site across the <strong>CHEMpanion &amp; Alchemix</strong> network.
+            <span>Select any atom in the molecule to launch a site across the <strong>CHEMpanion &amp; Alchemix</strong> network.</span>
           </div>
         `;
         return;
@@ -1371,6 +1371,8 @@
           .cn-readout {
             width: 100%;
             max-width: 620px;
+            height: 82px;
+            flex-shrink: 0;
             z-index: 2;
             opacity: 0;
             transform: translateY(10px);
@@ -1386,16 +1388,24 @@
             transition: opacity 140ms ease 0ms, transform 140ms ease 0ms;
           }
           .cn-readout-empty {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background: rgba(15, 23, 42, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 16px;
-            padding: 12px 16px;
+            padding: 12px 18px;
             text-align: center;
             font-size: 12px;
             font-weight: 600;
+            line-height: 1.4;
             color: #cbd5e1;
           }
           .cn-readout-card {
+            width: 100%;
+            height: 100%;
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 16px;
@@ -1435,7 +1445,16 @@
             margin: 4px 0 0;
             font-size: 12px;
             color: #cbd5e1;
-            line-height: 1.4;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+          @media (max-width: 520px) {
+            .cn-readout {
+              height: 88px;
+            }
           }
           .cn-readout-cta {
             padding: 7px 12px;
