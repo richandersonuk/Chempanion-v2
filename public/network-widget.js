@@ -443,6 +443,26 @@
       }
     }
 
+    _showBackdropPopover(backdrop) {
+      if (backdrop && typeof backdrop.showPopover === 'function') {
+        try {
+          if (!backdrop.matches(':popover-open')) backdrop.showPopover();
+        } catch (e) {
+          // Fallback to fixed positioning
+        }
+      }
+    }
+
+    _hideBackdropPopover(backdrop) {
+      if (backdrop && typeof backdrop.hidePopover === 'function') {
+        try {
+          if (backdrop.matches(':popover-open')) backdrop.hidePopover();
+        } catch (e) {
+          // Ignore if already hidden
+        }
+      }
+    }
+
     open(originInput) {
       const backdrop = this.shadowRoot.getElementById('cn-backdrop');
       if (this._closeTimer) {
@@ -466,6 +486,7 @@
         backdrop.classList.remove('is-closing', 'has-grown');
         backdrop.classList.add('is-open');
         backdrop.setAttribute('aria-hidden', 'false');
+        this._showBackdropPopover(backdrop);
       }
 
       this._layoutMolecule(true);
@@ -512,6 +533,7 @@
         if (backdrop) {
           backdrop.classList.remove('is-open', 'has-grown', 'is-closing');
           backdrop.setAttribute('aria-hidden', 'true');
+          this._hideBackdropPopover(backdrop);
         }
         if (trigger) trigger.classList.remove('is-launched');
         this._restoreFocus();
@@ -534,6 +556,7 @@
         if (backdrop && !this._isOpen) {
           backdrop.classList.remove('is-open', 'is-closing');
           backdrop.setAttribute('aria-hidden', 'true');
+          this._hideBackdropPopover(backdrop);
         }
         this._closeTimer = null;
         this._restoreFocus();
@@ -1010,6 +1033,12 @@
           .cn-backdrop {
             position: fixed;
             inset: 0;
+            margin: 0;
+            border: none;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
             z-index: var(--cn-backdrop-z, 2147483647);
             isolation: isolate;
             display: flex;
@@ -1021,15 +1050,21 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
             transition: opacity 280ms ease;
           }
+          .cn-backdrop::backdrop {
+            background: transparent;
+          }
           .cn-backdrop.is-open {
             opacity: 1;
+            visibility: visible;
             pointer-events: auto;
           }
           .cn-backdrop.is-closing {
             opacity: 0;
+            visibility: visible;
             pointer-events: none;
             transition: opacity 320ms ease;
           }
@@ -1547,6 +1582,7 @@
         <div
           id="cn-backdrop"
           class="cn-backdrop"
+          popover="manual"
           role="dialog"
           aria-modal="true"
           aria-hidden="true"
