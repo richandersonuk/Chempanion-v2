@@ -8,6 +8,33 @@ import { howToGuides } from './data/howToGuides';
 import { SORTED_APPLETS, MAIN_UNITS, WJEC_UNIT_TITLES, belongsToUnitSection } from './data/appletRegistry';
 import { useProgress } from './hooks/useProgress';
 
+const MiniNetworkMoleculeIcon = () => (
+  <span
+    className="relative w-6 h-6 rounded-full bg-slate-900 border border-sky-300/50 shadow-inner flex items-center justify-center shrink-0 overflow-visible transition-transform duration-300 group-hover:scale-110"
+    aria-hidden="true"
+  >
+    <svg
+      viewBox="0 0 36 36"
+      className="w-5 h-5 animate-[spin_26s_linear_infinite]"
+      aria-hidden="true"
+    >
+      <g stroke="rgba(186,230,253,0.75)" strokeWidth="1.4" strokeLinecap="round">
+        <line x1="18" y1="18" x2="18" y2="7.5" />
+        <line x1="18" y1="18" x2="28" y2="14.8" />
+        <line x1="18" y1="18" x2="24.2" y2="26.5" />
+        <line x1="18" y1="18" x2="11.8" y2="26.5" />
+        <line x1="18" y1="18" x2="8" y2="14.8" />
+      </g>
+      <circle cx="18" cy="7.5" r="3" fill="#326fa0" stroke="#e0f2fe" strokeWidth="0.6" />
+      <circle cx="28" cy="14.8" r="3" fill="#0d9488" stroke="#e0f2fe" strokeWidth="0.6" />
+      <circle cx="24.2" cy="26.5" r="3" fill="#7c3aed" stroke="#e0f2fe" strokeWidth="0.6" />
+      <circle cx="11.8" cy="26.5" r="3" fill="#d97706" stroke="#e0f2fe" strokeWidth="0.6" />
+      <circle cx="8" cy="14.8" r="3" fill="#059669" stroke="#e0f2fe" strokeWidth="0.6" />
+      <circle cx="18" cy="18" r="3.6" fill="#93c5fd" stroke="#ffffff" strokeWidth="0.7" />
+    </svg>
+  </span>
+);
+
 // Resolve initial applet ID from URL (?applet=<id> or #<id>)
 const getAppletFromLocation = () => {
   if (typeof window === 'undefined') return 'dashboard';
@@ -458,10 +485,10 @@ export default function App() {
             </div>
             <button
               type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('chempanion-network:open'))}
-              className="px-2.5 lg:px-3 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-blue-50 hover:text-[#326fa0] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              onClick={(e) => window.dispatchEvent(new CustomEvent('chempanion-network:open', { detail: { sourceEl: e.currentTarget } }))}
+              className="group px-2.5 lg:px-3 py-1.5 text-xs font-bold rounded-full border border-slate-200 bg-slate-50/90 text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-800 shadow-sm transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
-              <span>⚛️</span>
+              <MiniNetworkMoleculeIcon />
               <span>Network</span>
             </button>
           </nav>
@@ -611,13 +638,15 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
+                const sourceRect = e.currentTarget.getBoundingClientRect();
                 setMobileMenuOpen(false);
-                window.dispatchEvent(new CustomEvent('chempanion-network:open'));
+                window.dispatchEvent(new CustomEvent('chempanion-network:open', { detail: { sourceRect } }));
               }}
-              className="w-full text-left px-4 py-3 rounded-xl font-black text-xs text-[#235478] tracking-wider bg-blue-50 border border-blue-200 mb-2 block cursor-pointer"
+              className="group w-full text-left px-4 py-3 rounded-xl font-black text-xs text-[#235478] tracking-wider bg-blue-50 border border-blue-200 mb-2 flex items-center gap-2.5 cursor-pointer"
             >
-              ⚛️ Explore CHEMpanion Network
+              <MiniNetworkMoleculeIcon />
+              <span>Explore CHEMpanion Network</span>
             </button>
           </div>
         )}
