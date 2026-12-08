@@ -811,6 +811,13 @@
             box-sizing: border-box;
           }
 
+          /* Never print the widget (dock, modal or backdrop): it would overlay printed worksheets and puzzles. */
+          @media print {
+            :host {
+              display: none !important;
+            }
+          }
+
           /* Trigger Dock */
           .cn-dock {
             position: fixed;
