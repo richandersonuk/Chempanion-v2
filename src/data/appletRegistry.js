@@ -13,6 +13,7 @@ const BondingIMFLab = React.lazy(() => import('../applets/unit1/BondingIMFLab').
 const InorganicTests = React.lazy(() => import('../applets/unit1/InorganicTests').then(m => m.InorganicTests ? { default: m.InorganicTests } : m));
 const AcidBaseTitration = React.lazy(() => import('../applets/unit1/AcidBaseTitration').then(m => m.AcidBaseTitration ? { default: m.AcidBaseTitration } : m));
 const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquot').then(m => m.DilutionAliquot ? { default: m.DilutionAliquot } : m));
+const LeChatelier = React.lazy(() => import('../applets/unit1/LeChatelier').then(m => m.LeChatelier ? { default: m.LeChatelier } : m));
 
 // Unit 2 Dynamic Lazy Imports
 const ThermometricTitration = React.lazy(() => import('../applets/unit2/ThermometricTitration').then(m => m.ThermometricTitration ? { default: m.ThermometricTitration } : m));
@@ -72,6 +73,7 @@ export const APPLETS = [
   { id: 'periodictable-lab', label: 'Periodic Table Lab', short: 'Periodic Table', unit: 'Unit 1.6', icon: '🧪', desc: 'Standalone interactive Unit 1.6 periodic trends, flame tests, and practicals lab.', isExternal: true, url: 'https://periodictable.chempanion.uk' },
   { id: 'titration', label: 'Acid-Base Titrations', short: 'Titrations', unit: 'Unit 1.7', icon: '🧪', desc: 'Solve classic standard neutralising calculation sequences.', component: AcidBaseTitration, targetMastery: 10 },
   { id: 'dilution-aliquot', label: 'Dilution, Aliquot & Gravimetric Calculations', short: 'Dilution & Gravimetric', unit: 'Unit 1.3 / 1.7', icon: '⚗️', desc: 'Follow the sample through dilutions, pipetted portions, titrations and weighed precipitates, with randomised questions and exam-trap feedback.', component: DilutionAliquot, targetMastery: 12 },
+  { id: 'le-chatelier', label: 'Le Chatelier Explanations', short: 'Le Chatelier', unit: 'Unit 1.7 / 3.8', icon: '⚖️', desc: 'Randomised temperature, pressure, concentration and catalyst changes on real equilibria: predict the shift, the effect on Kc, and write mark-scheme explanations with examiner-trap feedback.', component: LeChatelier, targetMastery: 12 },
 
   // Unit 2
   { id: 'thermometric', label: 'Thermometric Titrations', short: 'Thermometric', unit: 'Unit 2.1', icon: '📈', desc: 'Extrapolate graph endpoint parameters and calculate accurate enthalpy changes.', component: ThermometricTitration, targetMastery: 5 },
