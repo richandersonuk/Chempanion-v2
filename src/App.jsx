@@ -681,7 +681,7 @@ export default function App() {
                   </button>
                   {mobileUpdatesOpen && (
                     <div className="mt-2 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 font-semibold leading-relaxed">
-                      Latest Updates: Added Unit 1.3 <strong>Reacting Masses, Yield &amp; Atom Economy</strong>, Unit 1.3 / 1.7 <strong>Dilution, Aliquot &amp; Gravimetric Calculations</strong> and <strong>Organic Functional-Group Tests</strong> randomised practice, Unit 1.5 <strong>Solid Structures &amp; Bonding Lab</strong> (<code>structures.chempanion.uk</code>), interactive <strong>CHEMpanion Network</strong> molecule launcher, movable <strong>Scientific Calculator</strong>, adaptive layouts across all 30 applets, &amp; <strong>Synoptic Labs</strong>.
+                      Latest Updates: Added <a href="https://chempanion.uk/?applet=le-chatelier" className="text-[#326fa0] underline font-black hover:text-[#255580]">Le Chatelier Explanations</a> randomised practice.
                     </div>
                   )}
                 </div>
@@ -693,7 +693,7 @@ export default function App() {
                     <h3 className="font-black text-xs tracking-wider text-slate-700">Platform Updates &amp; Status</h3>
                   </div>
                   <p className="text-slate-600 font-bold text-sm leading-relaxed mb-3">
-                    Latest Updates: Added Unit 1.3 <strong>Reacting Masses, Yield &amp; Atom Economy</strong>, Unit 1.3 / 1.7 <strong>Dilution, Aliquot &amp; Gravimetric Calculations</strong> and <strong>Organic Functional-Group Tests</strong> randomised practice, Unit 1.5 <strong>Solid Structures &amp; Bonding Lab</strong> (<code>structures.chempanion.uk</code>), interactive <strong>CHEMpanion Network</strong> molecule launcher, movable <strong>Scientific Calculator</strong>, adaptive layouts across all 30 applets, &amp; <strong>Synoptic Labs</strong>.
+                    Latest Updates: Added <a href="https://chempanion.uk/?applet=le-chatelier" className="text-[#326fa0] underline font-black hover:text-[#255580]">Le Chatelier Explanations</a> randomised practice.
                   </p>
                 </div>
               </div>

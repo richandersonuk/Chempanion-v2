@@ -546,6 +546,59 @@ export const howToGuides = {
     },
   },
 
+  'le-chatelier': {
+    title: 'Le Chatelier Explanations',
+    unit: 'Unit 1.7 / 3.8',
+    summary: 'Predict which way the position of equilibrium shifts when temperature, pressure or concentration change (or a catalyst is added), decide the effect on Kc, then write the explanation and have it checked against mark-scheme points. Questions are randomised from a large pool of real and made-up equilibria.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Temperature</em>, <em>Pressure</em>, <em>Concentration &amp; Catalysts</em> or <em>Use the Data</em> (deduce the sign of ΔH or which side has fewer gas moles from yields, Kc values or colour changes). <em>Mixed</em> rotates through all of them.</>,
+      <><strong>Work through the steps:</strong> choose the direction of shift, the explanation that would score full marks, the effect on Kc and the effect on an amount or colour. Wrong choices that match a known exam error get targeted feedback.</>,
+      <><strong>Write it yourself:</strong> the final step asks for the written explanation. It is checked for the key marking points (direction, reference to the position of equilibrium, the reason) and flags phrases examiners penalise, such as &quot;the endothermic side&quot; or &quot;the system shifts&quot;. Re-mark as often as you like, and compare with the model answer.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Le Chatelier: if a change is made to a system at equilibrium, the position of equilibrium shifts to oppose (minimise) the change',
+        'Temperature ↑ → endothermic direction favoured; temperature ↓ → exothermic direction favoured',
+        'Pressure ↑ → side with fewer moles of GAS favoured (equal gas moles: no effect)',
+        'Only temperature changes Kc. Catalysts change neither the position nor Kc',
+      ],
+      steps: [
+        'Read the data given (ΔH sign, state symbols, yields, colours) before writing anything.',
+        'Say which way the POSITION OF EQUILIBRIUM shifts: to the left or to the right.',
+        'Give the reason: "in the endothermic direction", "to the side with fewer moles of gas", or "to use up / replace" the substance.',
+        'Link it to opposing the change (taking in heat, reducing the pressure, removing the added substance).',
+        'If asked about Kc: only a temperature change alters it. Position shifts right → Kc increases.',
+      ],
+    },
+    workedExample: {
+      question: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔH = −92 kJ mol⁻¹. State and explain the effect of increasing the temperature on the yield of ammonia and on Kc.',
+      steps: [
+        'The forward reaction is exothermic, so the backward reaction (to the left) is endothermic.',
+        'Increasing the temperature favours the endothermic direction, which takes in heat and so opposes the increase in temperature.',
+        'The position of equilibrium shifts to the left, so the yield of ammonia decreases.',
+        'More reactants and less product at equilibrium, so Kc decreases.',
+      ],
+      answer: 'Yield of NH₃ decreases; position of equilibrium shifts left (endothermic direction); Kc decreases.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Writing "the endothermic side" instead of "the endothermic direction" (penalised in several reports).',
+        'Writing "the system shifts" or "it moves right" without referring to the position of equilibrium.',
+        'Not explaining WHY the endothermic direction is favoured: link it to opposing the change.',
+        'Not using the data or diagram given, e.g. not quoting the trend in yield before drawing a conclusion.',
+        'Counting solids or liquids when deciding the effect of pressure; saying Kc changes with pressure or concentration.',
+        'Saying a catalyst shifts the equilibrium, or only defining a catalyst when asked about its effect.',
+      ],
+      checklist: [
+        'Direction stated as left or right',
+        'The words "position of equilibrium" used',
+        'Reason given: endothermic/exothermic direction, moles of gas, or using up/replacing a substance',
+        'Kc only changed by temperature',
+      ],
+    },
+  },
+
   thermometric: {
     title: 'Thermometric Titration & Cooling Curves',
     unit: 'Unit 2.1',
