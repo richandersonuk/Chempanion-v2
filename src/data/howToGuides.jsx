@@ -600,6 +600,59 @@ export const howToGuides = {
     },
   },
 
+  'le-chatelier': {
+    title: 'Le Chatelier Explanations',
+    unit: 'Unit 1.7 / 3.8',
+    summary: 'Predict which way the position of equilibrium shifts when temperature, pressure or concentration change (or a catalyst is added), decide the effect on Kc, then write the explanation and have it checked against mark-scheme points. Questions are randomised from a large pool of real and made-up equilibria.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Temperature</em>, <em>Pressure</em>, <em>Concentration &amp; Catalysts</em> or <em>Use the Data</em> (deduce the sign of ΔH or which side has fewer gas moles from yields, Kc values or colour changes). <em>Mixed</em> rotates through all of them.</>,
+      <><strong>Work through the steps:</strong> choose the direction of shift, the explanation that would score full marks, the effect on Kc and the effect on an amount or colour. Wrong choices that match a known exam error get targeted feedback.</>,
+      <><strong>Write it yourself:</strong> the final step asks for the written explanation. It is checked for the key marking points (direction, reference to the position of equilibrium, the reason) and flags phrases examiners penalise, such as &quot;the endothermic side&quot; or &quot;the system shifts&quot;. Re-mark as often as you like, and compare with the model answer.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Le Chatelier: if a change is made to a system at equilibrium, the position of equilibrium shifts to oppose (minimise) the change',
+        'Temperature ↑ → endothermic direction favoured; temperature ↓ → exothermic direction favoured',
+        'Pressure ↑ → side with fewer moles of GAS favoured (equal gas moles: no effect)',
+        'Only temperature changes Kc. Catalysts change neither the position nor Kc',
+      ],
+      steps: [
+        'Read the data given (ΔH sign, state symbols, yields, colours) before writing anything.',
+        'Say which way the POSITION OF EQUILIBRIUM shifts: to the left or to the right.',
+        'Give the reason: "in the endothermic direction", "to the side with fewer moles of gas", or "to use up / replace" the substance.',
+        'Link it to opposing the change (taking in heat, reducing the pressure, removing the added substance).',
+        'If asked about Kc: only a temperature change alters it. Position shifts right → Kc increases.',
+      ],
+    },
+    workedExample: {
+      question: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔH = −92 kJ mol⁻¹. State and explain the effect of increasing the temperature on the yield of ammonia and on Kc.',
+      steps: [
+        'The forward reaction is exothermic, so the backward reaction (to the left) is endothermic.',
+        'Increasing the temperature favours the endothermic direction, which takes in heat and so opposes the increase in temperature.',
+        'The position of equilibrium shifts to the left, so the yield of ammonia decreases.',
+        'More reactants and less product at equilibrium, so Kc decreases.',
+      ],
+      answer: 'Yield of NH₃ decreases; position of equilibrium shifts left (endothermic direction); Kc decreases.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Writing "the endothermic side" instead of "the endothermic direction" (penalised in several reports).',
+        'Writing "the system shifts" or "it moves right" without referring to the position of equilibrium.',
+        'Not explaining WHY the endothermic direction is favoured: link it to opposing the change.',
+        'Not using the data or diagram given, e.g. not quoting the trend in yield before drawing a conclusion.',
+        'Counting solids or liquids when deciding the effect of pressure; saying Kc changes with pressure or concentration.',
+        'Saying a catalyst shifts the equilibrium, or only defining a catalyst when asked about its effect.',
+      ],
+      checklist: [
+        'Direction stated as left or right',
+        'The words "position of equilibrium" used',
+        'Reason given: endothermic/exothermic direction, moles of gas, or using up/replacing a substance',
+        'Kc only changed by temperature',
+      ],
+    },
+  },
+
   thermometric: {
     title: 'Thermometric Titration & Cooling Curves',
     unit: 'Unit 2.1',
@@ -1400,6 +1453,61 @@ export const howToGuides = {
         ':CN⁻ arrow originates on C lone pair and ends on C^δ+ (with C=O π → O)',
         'Aromatic horseshoe covers the 5 sp² carbons and opens toward the tetrahedral carbon',
         'C—H σ-bond electrons return inside the ring to restore aromaticity',
+      ],
+    },
+  },
+
+  'uncertainty-error': {
+    title: 'Measurement Uncertainty & % Error',
+    unit: 'Units 1, 3 & 5 (practical skills)',
+    summary: 'Work out percentage uncertainties from randomised burette, balance, thermometer, pipette and gas syringe readings, combine them into the total uncertainty of a result, and decide whether two results really differ. Common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Readings</em> (% uncertainty in a titre, ΔT, mass by difference, single-mark apparatus), <em>Total Uncertainty</em> (standard solution + titration, calorimetry, Mr of a gas), <em>Compare Results</em> (% difference vs % uncertainty, overlapping ranges) or <em>Precision &amp; s.f.</em> (burette readings, concordant titres, significant figures). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn. Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (not doubling ±0.05 cm³ for a titre, dividing by one reading, averaging instead of adding % uncertainties, 26.2 instead of 26.20) you get a targeted explanation.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        '% uncertainty = absolute uncertainty ÷ measured value × 100',
+        'Difference of two readings (titre, ΔT, mass by difference): absolute uncertainty = 2 × uncertainty per reading',
+        'Total % uncertainty in a result = sum of the % uncertainties of each measurement',
+        'Absolute uncertainty in a result = total % uncertainty ÷ 100 × result',
+        '% difference = |experimental − accepted| ÷ accepted × 100',
+      ],
+      steps: [
+        'Decide whether each measurement is a single reading (pipette, volumetric flask, measuring cylinder) or the difference between two readings (burette, thermometer, weighing by difference).',
+        'Find each absolute uncertainty, doubling for two readings, and divide by the measured quantity (not one reading) × 100.',
+        'Add the % uncertainties to get the total % uncertainty in the result.',
+        'Calculate the % difference from the accepted (or the other) value.',
+        'Compare: if % difference > total % uncertainty, the measurement uncertainty cannot explain the difference (systematic error, or a real difference).',
+      ],
+    },
+    workedExample: {
+      question: 'Burette readings 0.50 cm³ and 26.70 cm³ (each ±0.05 cm³); 25.0 cm³ pipette ±0.06 cm³. The concentration found is 0.0952 mol dm⁻³; the label says 0.100 mol dm⁻³. Is the difference due to measurement uncertainty?',
+      steps: [
+        'Titre = 26.70 − 0.50 = 26.20 cm³; uncertainty = 2 × 0.05 = ±0.10 cm³; % = 0.10 ÷ 26.20 × 100 = 0.38%.',
+        'Pipette (one reading): 0.06 ÷ 25.0 × 100 = 0.24%.',
+        'Total % uncertainty = 0.38 + 0.24 = 0.62%.',
+        '% difference = (0.100 − 0.0952) ÷ 0.100 × 100 = 4.8%.',
+        '4.8% > 0.62%, so the uncertainty in the apparatus cannot explain the difference.',
+      ],
+      answer: 'No: the difference (4.8%) is much larger than the total uncertainty (0.62%), so there is a systematic error or the label value is wrong.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not doubling ±0.05 cm³ for a titre or ±0.1 °C for ΔT (e.g. giving 0.19% instead of 0.38%).',
+        'Missing that weighing by difference uses two readings, or not converting ±0.5 mg to ±0.0005 g.',
+        'Discussing only the % difference or only the % uncertainty before concluding whether two results differ.',
+        'Recording burette readings or the mean titre to 1 d.p. (26.2 instead of 26.20), or ending in a digit other than 0 or 5.',
+        'Rounding a calculated answer to 1 significant figure.',
+      ],
+      checklist: [
+        'Two readings? Double the uncertainty',
+        'Divide by the measured quantity, then × 100',
+        'Add % uncertainties for the total',
+        'Compare % difference with total % uncertainty',
+        'Burette values to 2 d.p.; answers to sensible s.f.',
       ],
     },
   },

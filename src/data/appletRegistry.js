@@ -14,6 +14,8 @@ const InorganicTests = React.lazy(() => import('../applets/unit1/InorganicTests'
 const AcidBaseTitration = React.lazy(() => import('../applets/unit1/AcidBaseTitration').then(m => m.AcidBaseTitration ? { default: m.AcidBaseTitration } : m));
 const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquot').then(m => m.DilutionAliquot ? { default: m.DilutionAliquot } : m));
 const IonicEquations = React.lazy(() => import('../applets/unit1/IonicEquations').then(m => m.IonicEquations ? { default: m.IonicEquations } : m));
+const UncertaintyError = React.lazy(() => import('../applets/unit1/UncertaintyError').then(m => m.UncertaintyError ? { default: m.UncertaintyError } : m));
+const LeChatelier = React.lazy(() => import('../applets/unit1/LeChatelier').then(m => m.LeChatelier ? { default: m.LeChatelier } : m));
 
 // Unit 2 Dynamic Lazy Imports
 const ThermometricTitration = React.lazy(() => import('../applets/unit2/ThermometricTitration').then(m => m.ThermometricTitration ? { default: m.ThermometricTitration } : m));
@@ -73,6 +75,7 @@ export const APPLETS = [
   { id: 'periodictable-lab', label: 'Periodic Table Lab', short: 'Periodic Table', unit: 'Unit 1.6', icon: '🧪', desc: 'Standalone interactive Unit 1.6 periodic trends, flame tests, and practicals lab.', isExternal: true, url: 'https://periodictable.chempanion.uk' },
   { id: 'titration', label: 'Acid-Base Titrations', short: 'Titrations', unit: 'Unit 1.7', icon: '🧪', desc: 'Solve classic standard neutralising calculation sequences.', component: AcidBaseTitration, targetMastery: 10 },
   { id: 'dilution-aliquot', label: 'Dilution, Aliquot & Gravimetric Calculations', short: 'Dilution & Gravimetric', unit: 'Unit 1.3 / 1.7', icon: '⚗️', desc: 'Follow the sample through dilutions, pipetted portions, titrations and weighed precipitates, with randomised questions and exam-trap feedback.', component: DilutionAliquot, targetMastery: 12 },
+  { id: 'le-chatelier', label: 'Le Chatelier Explanations', short: 'Le Chatelier', unit: 'Unit 1.7 / 3.8', icon: '⚖️', desc: 'Randomised temperature, pressure, concentration and catalyst changes on real equilibria: predict the shift, the effect on Kc, and write mark-scheme explanations with examiner-trap feedback.', component: LeChatelier, targetMastery: 12 },
 
   // Unit 2
   { id: 'thermometric', label: 'Thermometric Titrations', short: 'Thermometric', unit: 'Unit 2.1', icon: '📈', desc: 'Extrapolate graph endpoint parameters and calculate accurate enthalpy changes.', component: ThermometricTitration, targetMastery: 5 },
@@ -105,6 +108,7 @@ export const APPLETS = [
 
   // Synoptic & Cross-Unit Labs
   { id: 'ionic-equations', label: 'Ionic Equations', short: 'Ionic Equations', section: 'Synoptic', unit: 'Units 1.1, 1.6, 3.2 & Unit 5', icon: '⚡', desc: 'Mix two randomised reagents, predict the observation and build the net ionic equation with state symbols: precipitation, acids and carbonates, displacement and redox, with spectator-ion and charge-balance traps.', component: IonicEquations, targetMastery: 15 },
+  { id: 'uncertainty-error', label: 'Measurement Uncertainty & % Error', short: 'Uncertainty & % Error', section: 'Synoptic', unit: 'Units 1, 3 & 5 (practical skills)', icon: '📏', desc: 'Randomised burette, balance, thermometer and pipette data: % uncertainty (doubling for two readings), total uncertainty, % difference vs % error, and recording data to the right precision.', component: UncertaintyError, targetMastery: 12 },
   { id: 'organic-fg-tests', label: 'Organic Functional-Group Tests', short: 'Organic Tests', section: 'Synoptic', unit: 'Units 2.5 – 4.5 & Unit 5', icon: '🧫', desc: 'Randomised reagent, observation and inference practice for alkenes, alcohols, carbonyls, acids, phenols and halogenoalkanes, plus telling isomers apart.', component: OrganicFunctionalGroupTests, targetMastery: 12 },
   { id: 'diagrams-lab', label: 'Chemistry Diagrams Lab', short: 'Diagrams Lab', section: 'Synoptic', unit: 'Units 1.4, 1.5, 3.3 & 3.4', icon: '📐', desc: 'Interactive VSEPR shapes, lattice structures, orbital diagrams, and inorganic geometry explorer across AS and A2.', isExternal: true, url: 'https://diagrams.chempanion.uk' },
   { id: 'mechanism-maestro', label: 'Mechanism Maestro', short: 'Mechanism Maestro', section: 'Synoptic', unit: 'Units 2 & 4 (AS / A2)', icon: '🎮', desc: 'Curly-arrow organic mechanism mastery game spanning AS and A2 reaction pathways.', isExternal: true, url: 'https://games.alchemix.uk/mechanism-maestro/' }
