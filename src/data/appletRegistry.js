@@ -38,6 +38,7 @@ const ChiralCenters = React.lazy(() => import('../applets/unit4/ChiralCenters').
 const MechanismMasterclass = React.lazy(() => import('../applets/unit4/MechanismMasterclass').then(m => m.MechanismMasterclass ? { default: m.MechanismMasterclass } : m));
 const OrganicSynthesis = React.lazy(() => import('../applets/unit4/OrganicSynthesis').then(m => m.OrganicSynthesis ? { default: m.OrganicSynthesis } : m));
 const SpectraInterpreter = React.lazy(() => import('../applets/unit4/SpectraInterpreter').then(m => m.SpectraInterpreter ? { default: m.SpectraInterpreter } : m));
+const OrganicFunctionalGroupTests = React.lazy(() => import('../applets/unit4/OrganicFunctionalGroupTests').then(m => m.default ? { default: m.default } : m));
 
 export const WJEC_UNIT_TITLES = {
   'Unit 1': 'The Language of Chemistry, Structure of Matter and Simple Reactions',
@@ -100,6 +101,7 @@ export const APPLETS = [
   { id: 'spectra-interpreter', label: 'Combined Spectral Interpreter', short: 'NMR, IR & MS', unit: 'Unit 4.8', icon: '📊', desc: 'Identify unknown organic structures using Mass Spectrometry, IR, ¹³C NMR, and ¹H NMR splitting.', component: SpectraInterpreter, targetMastery: 6 },
 
   // Synoptic & Cross-Unit Labs
+  { id: 'organic-fg-tests', label: 'Organic Functional-Group Tests', short: 'Organic Tests', section: 'Synoptic', unit: 'Units 2.5 – 4.5 & Unit 5', icon: '🧫', desc: 'Randomised reagent, observation and inference practice for alkenes, alcohols, carbonyls, acids, phenols and halogenoalkanes, plus telling isomers apart.', component: OrganicFunctionalGroupTests, targetMastery: 12 },
   { id: 'diagrams-lab', label: 'Chemistry Diagrams Lab', short: 'Diagrams Lab', section: 'Synoptic', unit: 'Units 1.4, 1.5, 3.3 & 3.4', icon: '📐', desc: 'Interactive VSEPR shapes, lattice structures, orbital diagrams, and inorganic geometry explorer across AS and A2.', isExternal: true, url: 'https://diagrams.chempanion.uk' },
   { id: 'mechanism-maestro', label: 'Mechanism Maestro', short: 'Mechanism Maestro', section: 'Synoptic', unit: 'Units 2 & 4 (AS / A2)', icon: '🎮', desc: 'Curly-arrow organic mechanism mastery game spanning AS and A2 reaction pathways.', isExternal: true, url: 'https://games.alchemix.uk/mechanism-maestro/' }
 ];

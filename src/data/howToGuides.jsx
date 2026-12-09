@@ -1298,6 +1298,60 @@ export const howToGuides = {
     },
   },
 
+  'organic-fg-tests': {
+    title: 'Organic Functional-Group Tests',
+    unit: 'Units 2.5 – 4.5 & Unit 5',
+    summary: 'Choose the right reagent, describe the observation precisely and make the correct inference for alkenes, alcohols, aldehydes, ketones, carboxylic acids, phenols, halogenoalkanes and acyl chlorides.',
+    appletSteps: [
+      <><strong>Pick a mode:</strong> <em>Predict the observation</em>, <em>Make the inference</em>, <em>Reagent, observation, inference</em> (exam-style three-mark test), <em>Tell isomers apart</em>, <em>Identify the unknown</em>, or <em>Mixed</em> for a random blend.</>,
+      <><strong>Answer from the menus:</strong> each distractor is a real exam error (for example “iodoform” as a reagent, or a purple precipitate with FeCl₃), and choosing one explains why it would lose the mark.</>,
+      <><strong>Check, then move on:</strong> questions are drawn at random from over 80 compounds and are not repeated until the bank runs low.</>,
+      <><strong>Share a set:</strong> type a set code into the box to give a whole class the same sequence of questions.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Bromine water: orange → colourless (C=C); phenol also gives a white precipitate',
+        'Acidified K₂Cr₂O₇, warm: orange → green (1°/2° alcohol or aldehyde)',
+        '2,4-DNPH: yellow/orange precipitate (aldehyde or ketone)',
+        'Tollens’: silver mirror | Fehling’s: blue → brick-red precipitate (aldehyde only)',
+        'I₂ + NaOH(aq), warm: pale yellow precipitate of CHI₃ (CH₃CO– or CH₃CH(OH)–)',
+        'NaHCO₃(aq): effervescence, CO₂ turns limewater milky (–COOH) | FeCl₃(aq): purple colour (phenol)',
+        'Warm with NaOH(aq), add dilute HNO₃ then AgNO₃(aq): white / cream / yellow precipitate (C–Cl / C–Br / C–I)',
+      ],
+      steps: [
+        'Identify every functional group in the structure.',
+        'Choose the WJEC test that is specific to the group you need to show (or the group only one isomer has).',
+        'Name the reagent in full, with conditions such as “acidified” or “warm”.',
+        'State the observation completely: starting and final colour, and whether a precipitate or a solution forms.',
+        'Finish with the inference: the functional group that the observation shows.',
+      ],
+    },
+    workedExample: {
+      question: 'Give a test to distinguish pentan-2-one from pentan-3-one.',
+      steps: [
+        'Both are ketones, so 2,4-DNPH, Tollens’ and Fehling’s give the same results for both.',
+        'Only pentan-2-one has a CH₃CO– group.',
+        'Warm each with iodine and sodium hydroxide solution.',
+      ],
+      answer: 'Pentan-2-one gives a pale yellow precipitate (CHI₃); pentan-3-one gives no precipitate.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Naming “iodoform” as the reagent: it is the product. Use iodine and sodium hydroxide.',
+        'Writing “purple precipitate” with FeCl₃(aq): phenols give a purple colour in solution.',
+        'Saying a phenol only decolourises bromine water: you must also state the white precipitate.',
+        'Writing “turns green” for dichromate(VI): give the full change, orange to green.',
+        'Giving the observation without the inference, or inferring “halide ions” instead of a halogenoalkane.',
+        'Inferring “aldehyde or ketone” from a positive dichromate test: ketones are not oxidised.',
+      ],
+      checklist: [
+        'Reagent named in full, not the product',
+        'Observation includes start and end colours and states precipitate vs solution',
+        'Inference names the functional group in the organic compound',
+      ],
+    },
+  },
+
   'organic-synthesis': {
     title: 'Organic Synthesis Pathways & Reagents Map',
     unit: 'Unit 4.7',
