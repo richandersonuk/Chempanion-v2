@@ -446,6 +446,58 @@ export const howToGuides = {
     },
   },
 
+  'dilution-aliquot': {
+    title: 'Dilution, Aliquot & Gravimetric Calculations',
+    unit: 'Unit 1.3 / 1.7',
+    summary: 'Follow a sample through dilution, pipetted portions, titration or precipitation, then scale back up to the original. Every question is randomised from a large pool, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Dilution</em> (c₁V₁ = c₂V₂, serial dilutions, standard solutions), <em>Aliquot Titrations</em> (purity, water of crystallisation, identifying a metal, household products) or <em>Gravimetric</em> (BaSO₄ and silver halide precipitates, heating to constant mass). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step of the chain in turn. Exam style asks only for the final answer, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> If your answer matches a known mistake (not scaling the aliquot, missing the dilution factor, using Ar instead of the precipitate&apos;s Mr) you get a targeted explanation instead of just &quot;wrong&quot;.</>,
+      <><strong>Question codes:</strong> Each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'n = c × V(cm³) ÷ 1000',
+        'c₁V₁ = c₂V₂   (dilution: moles of solute do not change)',
+        'Scale factor = V(flask) ÷ V(portion pipetted), e.g. 250 ÷ 25.0 = ×10',
+        'n(precipitate) = mass ÷ Mr(precipitate)   e.g. Mr(BaSO₄) = 233.4, Mr(AgCl) = 143.4',
+      ],
+      steps: [
+        'Moles of the standard solution used (titre) or of the precipitate weighed.',
+        'Use the balanced equation mole ratio to get moles of the substance in the portion.',
+        'Scale up from the portion to the whole flask (× flask volume ÷ portion volume).',
+        'If the original sample was itself diluted, divide by the ORIGINAL sample volume (not the flask volume) to get its concentration.',
+        'Convert to the quantity asked: mass (n × Mr), % purity, Mr, x in a hydrate, or Ar to identify a metal.',
+      ],
+    },
+    workedExample: {
+      question: '2.50 g of fertiliser containing (NH₄)₂SO₄ (Mr = 132.1) is dissolved and made up to 250 cm³. Excess BaCl₂(aq) is added to 25.0 cm³ of this solution, giving 0.395 g of BaSO₄ (Mr = 233.4). Calculate the % by mass of (NH₄)₂SO₄.',
+      steps: [
+        'n(BaSO₄) = 0.395 ÷ 233.4 = 1.69 × 10⁻³ mol (use Mr of BaSO₄, not Ar of S).',
+        'n(SO₄²⁻) in 25.0 cm³ = 1.69 × 10⁻³ mol, so n((NH₄)₂SO₄) in 25.0 cm³ = 1.69 × 10⁻³ mol.',
+        'Scale to 250 cm³ (×10): 1.69 × 10⁻² mol.',
+        'Mass = 1.69 × 10⁻² × 132.1 = 2.24 g.',
+        '% = 2.24 ÷ 2.50 × 100 = 89.4%.',
+      ],
+      answer: '89.4% (NH₄)₂SO₄',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not scaling up from the pipetted portion to the whole volumetric flask (the most frequently reported error).',
+        'Leaving out the dilution factor when asked for the concentration of the ORIGINAL undiluted sample.',
+        'Dividing a precipitate mass by Ar of one element (e.g. 35.5 for Cl) instead of Mr of the precipitate (AgCl = 143.4).',
+        'Giving the total final volume when asked for the volume of water to ADD.',
+      ],
+      checklist: [
+        'Every volume converted to dm³ before using n = c × V',
+        'Mole ratio from the balanced equation applied',
+        'Portion → flask scale factor applied before converting to mass, % or concentration',
+        'Precipitate moles calculated with the Mr of the whole precipitate',
+      ],
+    },
+  },
+
   thermometric: {
     title: 'Thermometric Titration & Cooling Curves',
     unit: 'Unit 2.1',

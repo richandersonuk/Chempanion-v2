@@ -11,6 +11,7 @@ const VSEPRShapes = React.lazy(() => import('../applets/unit1/VSEPRShapes').then
 const BondingIMFLab = React.lazy(() => import('../applets/unit1/BondingIMFLab').then(m => m.BondingIMFLab ? { default: m.BondingIMFLab } : m));
 const InorganicTests = React.lazy(() => import('../applets/unit1/InorganicTests').then(m => m.InorganicTests ? { default: m.InorganicTests } : m));
 const AcidBaseTitration = React.lazy(() => import('../applets/unit1/AcidBaseTitration').then(m => m.AcidBaseTitration ? { default: m.AcidBaseTitration } : m));
+const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquot').then(m => m.DilutionAliquot ? { default: m.DilutionAliquot } : m));
 
 // Unit 2 Dynamic Lazy Imports
 const ThermometricTitration = React.lazy(() => import('../applets/unit2/ThermometricTitration').then(m => m.ThermometricTitration ? { default: m.ThermometricTitration } : m));
@@ -67,6 +68,7 @@ export const APPLETS = [
   { id: 'inorganic-tests', label: 'Qualitative Inorganic Analysis', short: 'Inorganic Tests', unit: 'Unit 1.6', icon: '🔬', desc: 'Deduce unknown salts using sequential flame, Group 2, carbonate, sulfate, and halide tests.', component: InorganicTests, targetMastery: 8 },
   { id: 'periodictable-lab', label: 'Periodic Table Lab', short: 'Periodic Table', unit: 'Unit 1.6', icon: '🧪', desc: 'Standalone interactive Unit 1.6 periodic trends, flame tests, and practicals lab.', isExternal: true, url: 'https://periodictable.chempanion.uk' },
   { id: 'titration', label: 'Acid-Base Titrations', short: 'Titrations', unit: 'Unit 1.7', icon: '🧪', desc: 'Solve classic standard neutralising calculation sequences.', component: AcidBaseTitration, targetMastery: 10 },
+  { id: 'dilution-aliquot', label: 'Dilution, Aliquot & Gravimetric Calculations', short: 'Dilution & Gravimetric', unit: 'Unit 1.3 / 1.7', icon: '⚗️', desc: 'Follow the sample through dilutions, pipetted portions, titrations and weighed precipitates, with randomised questions and exam-trap feedback.', component: DilutionAliquot, targetMastery: 12 },
 
   // Unit 2
   { id: 'thermometric', label: 'Thermometric Titrations', short: 'Thermometric', unit: 'Unit 2.1', icon: '📈', desc: 'Extrapolate graph endpoint parameters and calculate accurate enthalpy changes.', component: ThermometricTitration, targetMastery: 5 },
