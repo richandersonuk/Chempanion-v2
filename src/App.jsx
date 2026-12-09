@@ -54,7 +54,8 @@ const getAppletFromLocation = () => {
 // List ONLY the applets added in the latest batch (replace, don't append).
 // At most three are named; any more are summarised as ", and more."
 const SITE_URL = 'https://chempanion.uk';
-const LATEST_UPDATE_IDS = ['uncertainty-error'];
+// Ids not yet in the registry are skipped, so sibling applets can be listed before they merge.
+const LATEST_UPDATE_IDS = ['uncertainty-error', 'le-chatelier'];
 
 const LatestUpdatesText = ({ onNavigate }) => {
   const items = LATEST_UPDATE_IDS
