@@ -220,6 +220,54 @@ export const howToGuides = {
     },
   },
 
+  'reacting-masses': {
+    title: 'Reacting Masses, Yield & Atom Economy',
+    unit: 'Unit 1.3',
+    summary: 'Randomised stoichiometry practice: reacting masses, percentage yield, atom economy, limiting reagents and gas volumes, with feedback on the errors WJEC examiners report most often.',
+    appletSteps: [
+      <><strong>Pick a Mode:</strong> Choose <em>Reacting Masses</em>, <em>% Yield</em>, <em>Atom Economy</em>, <em>Limiting Reagent</em> or <em>Gas Volumes</em>, or click <em>Mixed 🎲</em> to rotate through all five.</>,
+      <><strong>Work it Out:</strong> Every question uses a randomly chosen reaction from a bank of over 50 (lab, industrial and organic) with fresh masses, units and conditions. Recently seen reactions are held back so you keep meeting new ones.</>,
+      <><strong>Enter Your Answer:</strong> Give the value to 3 significant figures in the unit asked (use <em>×10ˣ</em> for standard form). For limiting reagent questions, also choose which reactant is limiting.</>,
+      <><strong>Learn from Traps:</strong> If your answer matches a classic examiner-report error (mass ÷ mass yield, mole ratio ignored, hydrate or benzene-ring Mᵣ slips, tonnes not converted, wrong molar volume), you get targeted feedback. Open the <em>Worked Solution</em> to compare your method.</>,
+      <><strong>Share a Question:</strong> Each question has a code (e.g. <code>Y-1a2b3c</code>). Load the code to get exactly the same question again, or share it with a classmate or teacher.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'n = m ÷ Mᵣ      |      m = n × Mᵣ      |      n(gas) = V ÷ 24.0 dm³ mol⁻¹ (RTP)',
+        '% yield = actual mass ÷ theoretical mass × 100',
+        'atom economy = (coefficient × Mᵣ of desired product) ÷ (total of coefficient × Mᵣ for all reactants) × 100',
+        '1 kg = 10³ g     |     1 tonne = 10⁶ g     |     1 dm³ = 1000 cm³     |     1 m³ = 1000 dm³',
+      ],
+      steps: [
+        'Convert every given mass to grams (and gas volumes to dm³) before finding moles.',
+        'Find the moles of the substance you know, then use the mole ratio from the balanced equation to find moles of the substance you want.',
+        'Convert back to mass (or volume), applying any % yield at the end, and give the answer in the unit requested to 3 significant figures.',
+      ],
+    },
+    workedExample: {
+      question: '5.00 g of benzenecarboxylic acid (C₆H₅COOH) is esterified with excess methanol and 4.56 g of methyl benzenecarboxylate (C₆H₅COOCH₃) is obtained. Calculate the percentage yield.',
+      steps: [
+        'Mᵣ(C₆H₅COOH) = 7(12.0) + 6(1.01) + 2(16.0) = 122.1;  n = 5.00 ÷ 122.1 = 0.04095 mol.',
+        'Ratio 1 : 1, so the theoretical moles of ester = 0.04095 mol. Mᵣ(C₆H₅COOCH₃) = 8(12.0) + 8(1.01) + 2(16.0) = 136.1.',
+        'Theoretical mass = 0.04095 × 136.1 = 5.573 g;  % yield = 4.56 ÷ 5.573 × 100 = 81.8%.',
+      ],
+      answer: '81.8%',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Calculating % yield as mass of product ÷ mass of reactant × 100 without using moles (reported in almost every year).',
+        'Ignoring the mole ratio, or multiplying the Mᵣ by the balancing number (e.g. using the Mᵣ of 8NH₃).',
+        'Leaving the water of crystallisation out of a hydrate Mᵣ, or the hydrogen atoms off a benzene ring.',
+        'Not converting tonnes to grams (1 tonne = 10⁶ g) and forgetting to apply the stated % yield.',
+      ],
+      checklist: [
+        'All masses in g and gas volumes in dm³ before calculating moles',
+        'Mole ratio taken from the balanced equation, and every Mᵣ checked (hydrates, aromatic H)',
+        'Final answer in the requested unit, to 3 significant figures',
+      ],
+    },
+  },
+
   idealgas: {
     title: 'Ideal Gas Equation (pV = nRT)',
     unit: 'Unit 1.3',
