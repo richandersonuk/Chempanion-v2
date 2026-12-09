@@ -55,7 +55,7 @@ const getAppletFromLocation = () => {
 // At most three are named; any more are summarised as ", and more."
 const SITE_URL = 'https://chempanion.uk';
 // Ids not yet in the registry are skipped, so sibling applets can be listed before they merge.
-const LATEST_UPDATE_IDS = ['uncertainty-error', 'le-chatelier'];
+const LATEST_UPDATE_IDS = ['uncertainty-error', 'ionic-equations', 'le-chatelier'];
 
 const LatestUpdatesText = ({ onNavigate }) => {
   const items = LATEST_UPDATE_IDS

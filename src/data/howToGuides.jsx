@@ -494,6 +494,60 @@ export const howToGuides = {
     },
   },
 
+  'ionic-equations': {
+    title: 'Ionic Equations',
+    unit: 'Units 1.1, 1.6, 3.2 & Unit 5',
+    summary: 'Two reagents are mixed. Predict what you would see, then build the net ionic equation with balancing numbers and state symbols. Reagent pairs are randomised from over a thousand combinations covering precipitation, acids, bases and carbonates, the ammonium test, and metal and halogen displacement.',
+    appletSteps: [
+      <><strong>Pick a Reaction Type:</strong> <em>Precipitation</em>, <em>Acids &amp; Bases</em> (alkalis, carbonates, hydrogencarbonates, insoluble oxides, ammonium salts) or <em>Redox</em> (metal and halogen displacement, metals with acids). <em>Mixed</em> rotates through all of them. Some pairs do not react at all.</>,
+      <><strong>(a) Observation:</strong> Choose what you would see: precipitate colour, effervescence, colour changes or no visible change.</>,
+      <><strong>(b) Build the equation:</strong> Choose Reactants or Products, then tap species from the palette. Set each balancing number with − / + and pick a state symbol. The palette includes spectator ions, whole compounds and wrong formulae, so choose carefully. Use <em>No reaction</em> if nothing happens.</>,
+      <><strong>Learn from traps:</strong> Leaving in spectator ions, writing AgCl₂, splitting an insoluble solid into ions, unbalanced charge and missing state symbols all get specific feedback.</>,
+      <><strong>Question codes:</strong> Each question has a code. Load a code to give a whole class exactly the same question.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Precipitation:  cation(aq) + anion(aq) → precipitate(s)   e.g. Ag⁺(aq) + Cl⁻(aq) → AgCl(s)',
+        'Neutralisation:  H⁺(aq) + OH⁻(aq) → H₂O(l)',
+        'Carbonates:  2H⁺(aq) + CO₃²⁻(aq) → CO₂(g) + H₂O(l)',
+        'Displacement:  Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s);   Cl₂(aq) + 2Br⁻(aq) → 2Cl⁻(aq) + Br₂(aq)',
+      ],
+      steps: [
+        'Write out every ion present in each solution (strong acids as H⁺; weak acids and insoluble solids stay whole).',
+        'Decide what actually happens: an insoluble pair, H⁺ meeting OH⁻ or CO₃²⁻, or a more reactive metal / halogen.',
+        'Cross out the spectator ions: they are unchanged in solution before and after.',
+        'Balance atoms AND total charge on each side.',
+        'Add state symbols: (aq) for dissolved ions, (s) for precipitates, metals and insoluble solids, (l) for water, (g) for gases.',
+      ],
+    },
+    workedExample: {
+      question: 'Aqueous potassium iodide is added to aqueous lead(II) nitrate. State what you would observe and write the ionic equation, including state symbols.',
+      steps: [
+        'Ions present: K⁺, I⁻, Pb²⁺, NO₃⁻.',
+        'PbI₂ is insoluble: a yellow precipitate forms. KNO₃ is soluble.',
+        'K⁺ and NO₃⁻ are spectator ions: leave them out.',
+        'Pb²⁺ needs two I⁻ to balance its 2+ charge.',
+        'Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s)',
+      ],
+      answer: 'Yellow precipitate; Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s)',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Including spectator ions such as K⁺, Na⁺ or NO₃⁻ in the equation (frequently reported).',
+        'Omitting state symbols: the mark is withheld when the question asks for them.',
+        'Wrong precipitate formula, especially AgCl₂ for silver chloride and PbI for lead(II) iodide.',
+        'Balancing atoms but not charge, e.g. Cu + Ag⁺ → Cu²⁺ + Ag.',
+        'Writing H₂CO₃ instead of CO₂ + H₂O, or confusing chlorine (Cl₂) with chloride (Cl⁻).',
+      ],
+      checklist: [
+        'Only the species that change are shown',
+        'Every formula correct, including charges',
+        'Atoms and total charge balance',
+        'State symbol on every species',
+      ],
+    },
+  },
+
   'dilution-aliquot': {
     title: 'Dilution, Aliquot & Gravimetric Calculations',
     unit: 'Unit 1.3 / 1.7',
