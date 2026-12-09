@@ -1350,6 +1350,61 @@ export const howToGuides = {
     },
   },
 
+  'uncertainty-error': {
+    title: 'Measurement Uncertainty & % Error',
+    unit: 'Units 1, 3 & 5 (practical skills)',
+    summary: 'Work out percentage uncertainties from randomised burette, balance, thermometer, pipette and gas syringe readings, combine them into the total uncertainty of a result, and decide whether two results really differ. Common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Readings</em> (% uncertainty in a titre, ΔT, mass by difference, single-mark apparatus), <em>Total Uncertainty</em> (standard solution + titration, calorimetry, Mr of a gas), <em>Compare Results</em> (% difference vs % uncertainty, overlapping ranges) or <em>Precision &amp; s.f.</em> (burette readings, concordant titres, significant figures). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn. Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (not doubling ±0.05 cm³ for a titre, dividing by one reading, averaging instead of adding % uncertainties, 26.2 instead of 26.20) you get a targeted explanation.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        '% uncertainty = absolute uncertainty ÷ measured value × 100',
+        'Difference of two readings (titre, ΔT, mass by difference): absolute uncertainty = 2 × uncertainty per reading',
+        'Total % uncertainty in a result = sum of the % uncertainties of each measurement',
+        'Absolute uncertainty in a result = total % uncertainty ÷ 100 × result',
+        '% difference = |experimental − accepted| ÷ accepted × 100',
+      ],
+      steps: [
+        'Decide whether each measurement is a single reading (pipette, volumetric flask, measuring cylinder) or the difference between two readings (burette, thermometer, weighing by difference).',
+        'Find each absolute uncertainty, doubling for two readings, and divide by the measured quantity (not one reading) × 100.',
+        'Add the % uncertainties to get the total % uncertainty in the result.',
+        'Calculate the % difference from the accepted (or the other) value.',
+        'Compare: if % difference > total % uncertainty, the measurement uncertainty cannot explain the difference (systematic error, or a real difference).',
+      ],
+    },
+    workedExample: {
+      question: 'Burette readings 0.50 cm³ and 26.70 cm³ (each ±0.05 cm³); 25.0 cm³ pipette ±0.06 cm³. The concentration found is 0.0952 mol dm⁻³; the label says 0.100 mol dm⁻³. Is the difference due to measurement uncertainty?',
+      steps: [
+        'Titre = 26.70 − 0.50 = 26.20 cm³; uncertainty = 2 × 0.05 = ±0.10 cm³; % = 0.10 ÷ 26.20 × 100 = 0.38%.',
+        'Pipette (one reading): 0.06 ÷ 25.0 × 100 = 0.24%.',
+        'Total % uncertainty = 0.38 + 0.24 = 0.62%.',
+        '% difference = (0.100 − 0.0952) ÷ 0.100 × 100 = 4.8%.',
+        '4.8% > 0.62%, so the uncertainty in the apparatus cannot explain the difference.',
+      ],
+      answer: 'No: the difference (4.8%) is much larger than the total uncertainty (0.62%), so there is a systematic error or the label value is wrong.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not doubling ±0.05 cm³ for a titre or ±0.1 °C for ΔT (e.g. giving 0.19% instead of 0.38%).',
+        'Missing that weighing by difference uses two readings, or not converting ±0.5 mg to ±0.0005 g.',
+        'Discussing only the % difference or only the % uncertainty before concluding whether two results differ.',
+        'Recording burette readings or the mean titre to 1 d.p. (26.2 instead of 26.20), or ending in a digit other than 0 or 5.',
+        'Rounding a calculated answer to 1 significant figure.',
+      ],
+      checklist: [
+        'Two readings? Double the uncertainty',
+        'Divide by the measured quantity, then × 100',
+        'Add % uncertainties for the total',
+        'Compare % difference with total % uncertainty',
+        'Burette values to 2 d.p.; answers to sensible s.f.',
+      ],
+    },
+  },
+
   'organic-fg-tests': {
     title: 'Organic Functional-Group Tests',
     unit: 'Units 2.5 – 4.5 & Unit 5',

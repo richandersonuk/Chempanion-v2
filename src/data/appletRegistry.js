@@ -13,6 +13,7 @@ const BondingIMFLab = React.lazy(() => import('../applets/unit1/BondingIMFLab').
 const InorganicTests = React.lazy(() => import('../applets/unit1/InorganicTests').then(m => m.InorganicTests ? { default: m.InorganicTests } : m));
 const AcidBaseTitration = React.lazy(() => import('../applets/unit1/AcidBaseTitration').then(m => m.AcidBaseTitration ? { default: m.AcidBaseTitration } : m));
 const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquot').then(m => m.DilutionAliquot ? { default: m.DilutionAliquot } : m));
+const UncertaintyError = React.lazy(() => import('../applets/unit1/UncertaintyError').then(m => m.UncertaintyError ? { default: m.UncertaintyError } : m));
 
 // Unit 2 Dynamic Lazy Imports
 const ThermometricTitration = React.lazy(() => import('../applets/unit2/ThermometricTitration').then(m => m.ThermometricTitration ? { default: m.ThermometricTitration } : m));
@@ -103,6 +104,7 @@ export const APPLETS = [
   { id: 'spectra-interpreter', label: 'Combined Spectral Interpreter', short: 'NMR, IR & MS', unit: 'Unit 4.8', icon: '📊', desc: 'Identify unknown organic structures using Mass Spectrometry, IR, ¹³C NMR, and ¹H NMR splitting.', component: SpectraInterpreter, targetMastery: 6 },
 
   // Synoptic & Cross-Unit Labs
+  { id: 'uncertainty-error', label: 'Measurement Uncertainty & % Error', short: 'Uncertainty & % Error', section: 'Synoptic', unit: 'Units 1, 3 & 5 (practical skills)', icon: '📏', desc: 'Randomised burette, balance, thermometer and pipette data: % uncertainty (doubling for two readings), total uncertainty, % difference vs % error, and recording data to the right precision.', component: UncertaintyError, targetMastery: 12 },
   { id: 'organic-fg-tests', label: 'Organic Functional-Group Tests', short: 'Organic Tests', section: 'Synoptic', unit: 'Units 2.5 – 4.5 & Unit 5', icon: '🧫', desc: 'Randomised reagent, observation and inference practice for alkenes, alcohols, carbonyls, acids, phenols and halogenoalkanes, plus telling isomers apart.', component: OrganicFunctionalGroupTests, targetMastery: 12 },
   { id: 'diagrams-lab', label: 'Chemistry Diagrams Lab', short: 'Diagrams Lab', section: 'Synoptic', unit: 'Units 1.4, 1.5, 3.3 & 3.4', icon: '📐', desc: 'Interactive VSEPR shapes, lattice structures, orbital diagrams, and inorganic geometry explorer across AS and A2.', isExternal: true, url: 'https://diagrams.chempanion.uk' },
   { id: 'mechanism-maestro', label: 'Mechanism Maestro', short: 'Mechanism Maestro', section: 'Synoptic', unit: 'Units 2 & 4 (AS / A2)', icon: '🎮', desc: 'Curly-arrow organic mechanism mastery game spanning AS and A2 reaction pathways.', isExternal: true, url: 'https://games.alchemix.uk/mechanism-maestro/' }
