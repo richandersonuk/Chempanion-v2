@@ -6,6 +6,7 @@ const FormulasFromName = React.lazy(() => import('../applets/unit1/FormulasFromN
 const FormulaMaster = React.lazy(() => import('../applets/unit1/FormulaMaster').then(m => m.FormulaMaster ? { default: m.FormulaMaster } : m));
 const NuclearChemistry = React.lazy(() => import('../applets/unit1/NuclearChemistry').then(m => m.default ? { default: m.default } : m));
 const EmpiricalFormula = React.lazy(() => import('../applets/unit1/EmpiricalFormula').then(m => m.EmpiricalFormula ? { default: m.EmpiricalFormula } : m));
+const ReactingMasses = React.lazy(() => import('../applets/unit1/ReactingMasses').then(m => m.ReactingMasses ? { default: m.ReactingMasses } : m));
 const IdealGas = React.lazy(() => import('../applets/unit1/IdealGas').then(m => m.IdealGas ? { default: m.IdealGas } : m));
 const VSEPRShapes = React.lazy(() => import('../applets/unit1/VSEPRShapes').then(m => m.VSEPRShapes ? { default: m.VSEPRShapes } : m));
 const BondingIMFLab = React.lazy(() => import('../applets/unit1/BondingIMFLab').then(m => m.BondingIMFLab ? { default: m.BondingIMFLab } : m));
@@ -60,6 +61,7 @@ export const APPLETS = [
   { id: 'spectralab', label: 'Spectra Lab', short: 'Spectra Lab', unit: 'Unit 1.2', icon: '🌈', desc: 'Standalone interactive spectroscopy web application.', isExternal: true, url: 'https://spectralab.chempanion.uk' },
   { id: 'econfigs-game', label: 'Electron Configuration Game', short: 'Electron Configs', unit: 'Unit 1.2', icon: '⚡', desc: 'Interactive game practising s-, p-, and d-orbital electron configurations.', isExternal: true, url: 'https://games.alchemix.uk/econfigs' },
   { id: 'empirical-formula', label: 'Empirical & Molecular Formulas', short: 'Empirical', unit: 'Unit 1.3', icon: '🧮', desc: 'Convert mass composition properties into empirical and molecular formulas.', component: EmpiricalFormula, targetMastery: 10 },
+  { id: 'reacting-masses', label: 'Reacting Masses, Yield & Atom Economy', short: 'Reacting Masses', unit: 'Unit 1.3', icon: '⚖️', desc: 'Randomised reacting mass, % yield, atom economy, limiting reagent and gas volume problems with examiner-trap feedback.', component: ReactingMasses, targetMastery: 15 },
   { id: 'idealgas', label: 'Ideal Gas Calculations', short: 'Ideal Gas', unit: 'Unit 1.3', icon: '🎈', desc: 'Master pV = nRT variables with SI unit-conversion verification.', component: IdealGas, targetMastery: 10 },
   { id: 'vsepr-shapes', label: 'VSEPR Shapes & Polarity', short: 'VSEPR Shapes', unit: 'Unit 1.4', icon: '📐', desc: 'Count bonding and lone pairs to deduce 3D shapes, bond angles, coordinate ions, and molecular polarity.', component: VSEPRShapes, targetMastery: 10 },
   { id: 'bonding-imf-lab', label: 'Bonding Continuum & IMFs', short: 'Bonding & IMFs', unit: 'Unit 1.4 / 1.5', icon: '🔗', desc: 'Explore the ionic–covalent continuum, potential energy wells, boiling-point trends, and WJEC IMF exam challenges.', component: BondingIMFLab, targetMastery: 8 },
