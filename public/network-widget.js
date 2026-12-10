@@ -73,8 +73,21 @@
         hosts: ['gridcraft.chempanion.uk'],
         color: '#059669',
         glow: '#34d399',
-        bondOrder: 1,
+        bondOrder: 2,
       },
+         {
+      "id": "timers",
+      "symbol": "Tm",
+      "atomicNumber": "06",
+      "name": "Timers",
+      "subtitle": "Classroom timers",
+      "description": "Science-themed classroom timers for the whiteboard.",
+      "url": "https://timers.chempanion.uk",
+      "hosts": ["timers.chempanion.uk"],
+      "color": "#fc0390",
+      "glow": "#fa52b1",
+      "bondOrder": 1
+    },
     ],
   };
 
