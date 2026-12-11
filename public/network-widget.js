@@ -129,6 +129,8 @@
       this._lastOriginEl = null;
       this._lastOriginRect = null;
       this._closeTimer = null;
+      this._drag = null;
+      this._suppressClick = false;
 
       this._onOpenEvent = (e) => this.open(e && e.detail ? e.detail : null);
       this._onCloseEvent = () => this.close();
@@ -146,6 +148,7 @@
         }
       };
       this._onResize = () => {
+        this._applyDockPosition();
         if (this._isOpen) {
           this._layoutMolecule(false);
         }
@@ -580,6 +583,186 @@
       if (trigger) {
         trigger.classList.toggle('is-icon-only', this.getAttribute('label') === '');
       }
+      this._applyDockPosition();
+    }
+
+    /* ---------- Draggable floating dock ---------- */
+
+    get _isFloatingMode() {
+      const mode = this._positionMode;
+      return mode === 'bottom-right' || mode === 'bottom-left';
+    }
+
+    get _storageKey() {
+      return 'chempanion-network:dock-pos';
+    }
+
+    // Saved position is stored as fractions (0-1) of the free space, so it survives resizes.
+    _readSavedPosition() {
+      try {
+        const raw = window.localStorage.getItem(this._storageKey);
+        if (!raw) return null;
+        const pos = JSON.parse(raw);
+        if (pos && Number.isFinite(pos.fx) && Number.isFinite(pos.fy)) {
+          return { fx: Math.min(1, Math.max(0, pos.fx)), fy: Math.min(1, Math.max(0, pos.fy)) };
+        }
+      } catch (e) {
+        // Storage unavailable or corrupt: fall back to the default corner
+      }
+      return null;
+    }
+
+    _savePosition(placed) {
+      try {
+        if (!placed) {
+          window.localStorage.removeItem(this._storageKey);
+          return;
+        }
+        const b = placed.bounds;
+        const spanX = b.maxX - b.minX;
+        const spanY = b.maxY - b.minY;
+        const pos = {
+          fx: spanX > 0 ? (placed.x - b.minX) / spanX : 0,
+          fy: spanY > 0 ? (placed.y - b.minY) / spanY : 0,
+        };
+        window.localStorage.setItem(this._storageKey, JSON.stringify(pos));
+      } catch (e) {
+        // Ignore storage failures (private browsing etc.)
+      }
+    }
+
+    _viewportSize() {
+      const de = document.documentElement;
+      return {
+        vw: (de && de.clientWidth) || window.innerWidth || 1024,
+        vh: (de && de.clientHeight) || window.innerHeight || 768,
+      };
+    }
+
+    // Range the dock's top-left corner may occupy while staying fully on screen.
+    _dockBounds(dock) {
+      const rect = dock.getBoundingClientRect();
+      const { vw, vh } = this._viewportSize();
+      const m = vw <= 520 ? 12 : 18;
+      return {
+        minX: m,
+        minY: m,
+        maxX: Math.max(m, vw - rect.width - m),
+        maxY: Math.max(m, vh - rect.height - m),
+        width: rect.width,
+      };
+    }
+
+    _placeDock(dock, x, y) {
+      const b = this._dockBounds(dock);
+      const cx = Math.min(b.maxX, Math.max(b.minX, x));
+      const cy = Math.min(b.maxY, Math.max(b.minY, y));
+      dock.style.left = `${Math.round(cx)}px`;
+      dock.style.top = `${Math.round(cy)}px`;
+      dock.style.right = 'auto';
+      dock.style.bottom = 'auto';
+      // Show the hover label on whichever side has more room.
+      const onLeftHalf = cx + b.width / 2 < this._viewportSize().vw / 2;
+      dock.classList.toggle('cn-dock--pill-right', onLeftHalf);
+      dock.classList.toggle('cn-dock--pill-left', !onLeftHalf);
+      return { x: cx, y: cy, bounds: b };
+    }
+
+    _applyDockPosition() {
+      const dock = this.shadowRoot && this.shadowRoot.getElementById('cn-dock');
+      if (!dock || (this._drag && this._drag.moved)) return;
+      const saved = this._isFloatingMode ? this._readSavedPosition() : null;
+      if (!saved) {
+        dock.style.left = '';
+        dock.style.top = '';
+        dock.style.right = '';
+        dock.style.bottom = '';
+        dock.classList.remove('cn-dock--pill-right', 'cn-dock--pill-left');
+        return;
+      }
+      const b = this._dockBounds(dock);
+      this._placeDock(dock, b.minX + saved.fx * (b.maxX - b.minX), b.minY + saved.fy * (b.maxY - b.minY));
+    }
+
+    _bindDrag(trigger) {
+      const DRAG_THRESHOLD = 6;
+
+      const onMove = (e) => {
+        const d = this._drag;
+        if (!d || e.pointerId !== d.pointerId) return;
+        const dx = e.clientX - d.startX;
+        const dy = e.clientY - d.startY;
+        if (!d.moved) {
+          if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+          d.moved = true;
+          d.dock.classList.add('is-dragging');
+          try {
+            trigger.setPointerCapture(d.pointerId);
+          } catch (err) {
+            // Pointer capture unsupported: window listeners still track the drag
+          }
+        }
+        e.preventDefault();
+        d.last = this._placeDock(d.dock, d.originX + dx, d.originY + dy);
+      };
+
+      const onEnd = (e) => {
+        const d = this._drag;
+        if (!d || e.pointerId !== d.pointerId) return;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onEnd);
+        window.removeEventListener('pointercancel', onEnd);
+        this._drag = null;
+        if (!d.moved) return;
+        d.dock.classList.remove('is-dragging');
+        // The click that follows the end of a drag must not open the menu.
+        this._suppressClick = true;
+        setTimeout(() => {
+          this._suppressClick = false;
+        }, 0);
+        if (d.last) this._savePosition(d.last);
+      };
+
+      trigger.addEventListener('pointerdown', (e) => {
+        if (!this._isFloatingMode || this._isOpen) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const dock = this.shadowRoot.getElementById('cn-dock');
+        if (!dock) return;
+        const rect = dock.getBoundingClientRect();
+        this._drag = {
+          pointerId: e.pointerId,
+          dock,
+          startX: e.clientX,
+          startY: e.clientY,
+          originX: rect.left,
+          originY: rect.top,
+          moved: false,
+          last: null,
+        };
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onEnd);
+        window.addEventListener('pointercancel', onEnd);
+      });
+
+      // Keyboard: arrow keys nudge the button (Shift for bigger steps), Home resets to the corner.
+      trigger.addEventListener('keydown', (e) => {
+        if (!this._isFloatingMode || this._isOpen) return;
+        if (e.key === 'Home') {
+          e.preventDefault();
+          this._savePosition(null);
+          this._applyDockPosition();
+          return;
+        }
+        const step = e.shiftKey ? 40 : 10;
+        const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+        const mv = moves[e.key];
+        if (!mv) return;
+        e.preventDefault();
+        const dock = this.shadowRoot.getElementById('cn-dock');
+        if (!dock) return;
+        const rect = dock.getBoundingClientRect();
+        this._savePosition(this._placeDock(dock, rect.left + mv[0], rect.top + mv[1]));
+      });
     }
 
     _computeStageGeometry(count) {
@@ -832,6 +1015,21 @@
             left: 18px;
             bottom: 18px;
           }
+          .cn-dock--bottom-right .cn-trigger,
+          .cn-dock--bottom-left .cn-trigger {
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+          }
+          .cn-dock.is-dragging .cn-trigger {
+            cursor: grabbing;
+            transform: scale(1.06);
+            transition: box-shadow 220ms ease, border-color 220ms ease;
+          }
+          .cn-dock.is-dragging .cn-trigger-pill {
+            opacity: 0 !important;
+          }
           .cn-dock--inline {
             position: static;
             display: inline-block;
@@ -974,10 +1172,16 @@
             pointer-events: none;
             transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
           }
-          .cn-dock--bottom-left .cn-trigger-pill {
+          .cn-dock--bottom-left .cn-trigger-pill,
+          .cn-dock--pill-right .cn-trigger-pill {
             right: auto;
             left: calc(100% + 12px);
             transform: translateY(-50%) translateX(-8px);
+          }
+          .cn-dock--pill-left .cn-trigger-pill {
+            left: auto;
+            right: calc(100% + 12px);
+            transform: translateY(-50%) translateX(8px);
           }
           .cn-trigger:hover .cn-trigger-pill,
           .cn-trigger:focus-visible .cn-trigger-pill {
@@ -1619,7 +1823,19 @@
       const closeBtn = this.shadowRoot.getElementById('cn-close');
       const backdrop = this.shadowRoot.getElementById('cn-backdrop');
 
-      if (trigger) trigger.addEventListener('click', () => this.open(trigger));
+      if (trigger) {
+        trigger.addEventListener('click', (e) => {
+          if (this._suppressClick) {
+            e.preventDefault();
+            e.stopPropagation();
+            this._suppressClick = false;
+            return;
+          }
+          this.open(trigger);
+        });
+        this._bindDrag(trigger);
+      }
+      this._applyDockPosition();
       if (closeBtn) closeBtn.addEventListener('click', () => this.close());
       if (backdrop) {
         backdrop.addEventListener('click', (e) => {
