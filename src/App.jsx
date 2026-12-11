@@ -50,6 +50,39 @@ const getAppletFromLocation = () => {
   return 'dashboard';
 };
 
+// --- PLATFORM UPDATES ---
+// List ONLY the applets added in the latest batch (replace, don't append).
+// At most three are named; any more are summarised as ", and more."
+const SITE_URL = 'https://chempanion.uk';
+// Ids not yet in the registry are skipped, so sibling applets can be listed before they merge.
+const LATEST_UPDATE_IDS = ['uncertainty-error', 'ionic-equations', 'le-chatelier'];
+
+const LatestUpdatesText = ({ onNavigate }) => {
+  const items = LATEST_UPDATE_IDS
+    .map((id) => SORTED_APPLETS.find((a) => a.id === id))
+    .filter(Boolean);
+  const shown = items.slice(0, 3);
+  const more = items.length > 3;
+  return (
+    <>
+      Latest Updates: Added{' '}
+      {shown.map((a, i) => (
+        <React.Fragment key={a.id}>
+          {i > 0 && (i === shown.length - 1 && !more ? ' and ' : ', ')}
+          <a
+            href={`${SITE_URL}/?applet=${a.id}`}
+            onClick={(e) => { e.preventDefault(); onNavigate(a.id); }}
+            className="font-black text-[#326fa0] underline decoration-[#326fa0]/40 underline-offset-2 hover:decoration-[#326fa0]"
+          >
+            {a.label}
+          </a>
+        </React.Fragment>
+      ))}
+      {more ? ', and more.' : ' randomised practice.'}
+    </>
+  );
+};
+
 // --- WJEC HOW-TO & EXAM METHOD GUIDE MODAL ---
 const GUIDE_TABS = [
   { id: 'applet', label: '🕹️ Applet Guide' },
@@ -681,7 +714,7 @@ export default function App() {
                   </button>
                   {mobileUpdatesOpen && (
                     <div className="mt-2 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 font-semibold leading-relaxed">
-                      Latest Updates: Added Unit 1.5 <strong>Solid Structures &amp; Bonding Lab</strong> (<code>structures.chempanion.uk</code>), interactive <strong>CHEMpanion Network</strong> molecule launcher, movable <strong>Scientific Calculator</strong>, adaptive layouts across all 30 applets, &amp; <strong>Synoptic Labs</strong>.
+                      <LatestUpdatesText onNavigate={handleNav} />
                     </div>
                   )}
                 </div>
@@ -693,7 +726,7 @@ export default function App() {
                     <h3 className="font-black text-xs tracking-wider text-slate-700">Platform Updates &amp; Status</h3>
                   </div>
                   <p className="text-slate-600 font-bold text-sm leading-relaxed mb-3">
-                    Latest Updates: Added Unit 1.5 <strong>Solid Structures &amp; Bonding Lab</strong> (<code>structures.chempanion.uk</code>), interactive <strong>CHEMpanion Network</strong> molecule launcher, movable <strong>Scientific Calculator</strong>, adaptive layouts across all 30 applets, &amp; <strong>Synoptic Labs</strong>.
+                    <LatestUpdatesText onNavigate={handleNav} />
                   </p>
                 </div>
               </div>

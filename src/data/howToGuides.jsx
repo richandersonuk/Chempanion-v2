@@ -220,6 +220,54 @@ export const howToGuides = {
     },
   },
 
+  'reacting-masses': {
+    title: 'Reacting Masses, Yield & Atom Economy',
+    unit: 'Unit 1.3',
+    summary: 'Randomised stoichiometry practice: reacting masses, percentage yield, atom economy, limiting reagents and gas volumes, with feedback on the errors WJEC examiners report most often.',
+    appletSteps: [
+      <><strong>Pick a Mode:</strong> Choose <em>Reacting Masses</em>, <em>% Yield</em>, <em>Atom Economy</em>, <em>Limiting Reagent</em> or <em>Gas Volumes</em>, or click <em>Mixed 🎲</em> to rotate through all five.</>,
+      <><strong>Work it Out:</strong> Every question uses a randomly chosen reaction from a bank of over 50 (lab, industrial and organic) with fresh masses, units and conditions. Recently seen reactions are held back so you keep meeting new ones.</>,
+      <><strong>Enter Your Answer:</strong> Give the value to 3 significant figures in the unit asked (use <em>×10ˣ</em> for standard form). For limiting reagent questions, also choose which reactant is limiting.</>,
+      <><strong>Learn from Traps:</strong> If your answer matches a classic examiner-report error (mass ÷ mass yield, mole ratio ignored, hydrate or benzene-ring Mᵣ slips, tonnes not converted, wrong molar volume), you get targeted feedback. Open the <em>Worked Solution</em> to compare your method.</>,
+      <><strong>Share a Question:</strong> Each question has a code (e.g. <code>Y-1a2b3c</code>). Load the code to get exactly the same question again, or share it with a classmate or teacher.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'n = m ÷ Mᵣ      |      m = n × Mᵣ      |      n(gas) = V ÷ 24.0 dm³ mol⁻¹ (RTP)',
+        '% yield = actual mass ÷ theoretical mass × 100',
+        'atom economy = (coefficient × Mᵣ of desired product) ÷ (total of coefficient × Mᵣ for all reactants) × 100',
+        '1 kg = 10³ g     |     1 tonne = 10⁶ g     |     1 dm³ = 1000 cm³     |     1 m³ = 1000 dm³',
+      ],
+      steps: [
+        'Convert every given mass to grams (and gas volumes to dm³) before finding moles.',
+        'Find the moles of the substance you know, then use the mole ratio from the balanced equation to find moles of the substance you want.',
+        'Convert back to mass (or volume), applying any % yield at the end, and give the answer in the unit requested to 3 significant figures.',
+      ],
+    },
+    workedExample: {
+      question: '5.00 g of benzenecarboxylic acid (C₆H₅COOH) is esterified with excess methanol and 4.56 g of methyl benzenecarboxylate (C₆H₅COOCH₃) is obtained. Calculate the percentage yield.',
+      steps: [
+        'Mᵣ(C₆H₅COOH) = 7(12.0) + 6(1.01) + 2(16.0) = 122.1;  n = 5.00 ÷ 122.1 = 0.04095 mol.',
+        'Ratio 1 : 1, so the theoretical moles of ester = 0.04095 mol. Mᵣ(C₆H₅COOCH₃) = 8(12.0) + 8(1.01) + 2(16.0) = 136.1.',
+        'Theoretical mass = 0.04095 × 136.1 = 5.573 g;  % yield = 4.56 ÷ 5.573 × 100 = 81.8%.',
+      ],
+      answer: '81.8%',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Calculating % yield as mass of product ÷ mass of reactant × 100 without using moles (reported in almost every year).',
+        'Ignoring the mole ratio, or multiplying the Mᵣ by the balancing number (e.g. using the Mᵣ of 8NH₃).',
+        'Leaving the water of crystallisation out of a hydrate Mᵣ, or the hydrogen atoms off a benzene ring.',
+        'Not converting tonnes to grams (1 tonne = 10⁶ g) and forgetting to apply the stated % yield.',
+      ],
+      checklist: [
+        'All masses in g and gas volumes in dm³ before calculating moles',
+        'Mole ratio taken from the balanced equation, and every Mᵣ checked (hydrates, aromatic H)',
+        'Final answer in the requested unit, to 3 significant figures',
+      ],
+    },
+  },
+
   idealgas: {
     title: 'Ideal Gas Equation (pV = nRT)',
     unit: 'Unit 1.3',
@@ -442,6 +490,165 @@ export const howToGuides = {
         'Burette read downwards from the bottom of the meniscus to 2 d.p. (.00 or .05)',
         'Only concordant titres (difference ≤ 0.10 cm³) averaged',
         'Flask dilution ratio (250/25 = ×10) applied before mass or back-subtraction',
+      ],
+    },
+  },
+
+  'ionic-equations': {
+    title: 'Ionic Equations',
+    unit: 'Units 1.1, 1.6, 3.2 & Unit 5',
+    summary: 'Two reagents are mixed. Predict what you would see, then build the net ionic equation with balancing numbers and state symbols. Reagent pairs are randomised from over a thousand combinations covering precipitation, acids, bases and carbonates, the ammonium test, and metal and halogen displacement.',
+    appletSteps: [
+      <><strong>Pick a Reaction Type:</strong> <em>Precipitation</em>, <em>Acids &amp; Bases</em> (alkalis, carbonates, hydrogencarbonates, insoluble oxides, ammonium salts) or <em>Redox</em> (metal and halogen displacement, metals with acids). <em>Mixed</em> rotates through all of them. Some pairs do not react at all.</>,
+      <><strong>(a) Observation:</strong> Choose what you would see: precipitate colour, effervescence, colour changes or no visible change.</>,
+      <><strong>(b) Build the equation:</strong> Choose Reactants or Products, then tap species from the palette. Set each balancing number with − / + and pick a state symbol. The palette includes spectator ions, whole compounds and wrong formulae, so choose carefully. Use <em>No reaction</em> if nothing happens.</>,
+      <><strong>Learn from traps:</strong> Leaving in spectator ions, writing AgCl₂, splitting an insoluble solid into ions, unbalanced charge and missing state symbols all get specific feedback.</>,
+      <><strong>Question codes:</strong> Each question has a code. Load a code to give a whole class exactly the same question.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Precipitation:  cation(aq) + anion(aq) → precipitate(s)   e.g. Ag⁺(aq) + Cl⁻(aq) → AgCl(s)',
+        'Neutralisation:  H⁺(aq) + OH⁻(aq) → H₂O(l)',
+        'Carbonates:  2H⁺(aq) + CO₃²⁻(aq) → CO₂(g) + H₂O(l)',
+        'Displacement:  Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s);   Cl₂(aq) + 2Br⁻(aq) → 2Cl⁻(aq) + Br₂(aq)',
+      ],
+      steps: [
+        'Write out every ion present in each solution (strong acids as H⁺; weak acids and insoluble solids stay whole).',
+        'Decide what actually happens: an insoluble pair, H⁺ meeting OH⁻ or CO₃²⁻, or a more reactive metal / halogen.',
+        'Cross out the spectator ions: they are unchanged in solution before and after.',
+        'Balance atoms AND total charge on each side.',
+        'Add state symbols: (aq) for dissolved ions, (s) for precipitates, metals and insoluble solids, (l) for water, (g) for gases.',
+      ],
+    },
+    workedExample: {
+      question: 'Aqueous potassium iodide is added to aqueous lead(II) nitrate. State what you would observe and write the ionic equation, including state symbols.',
+      steps: [
+        'Ions present: K⁺, I⁻, Pb²⁺, NO₃⁻.',
+        'PbI₂ is insoluble: a yellow precipitate forms. KNO₃ is soluble.',
+        'K⁺ and NO₃⁻ are spectator ions: leave them out.',
+        'Pb²⁺ needs two I⁻ to balance its 2+ charge.',
+        'Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s)',
+      ],
+      answer: 'Yellow precipitate; Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s)',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Including spectator ions such as K⁺, Na⁺ or NO₃⁻ in the equation (frequently reported).',
+        'Omitting state symbols: the mark is withheld when the question asks for them.',
+        'Wrong precipitate formula, especially AgCl₂ for silver chloride and PbI for lead(II) iodide.',
+        'Balancing atoms but not charge, e.g. Cu + Ag⁺ → Cu²⁺ + Ag.',
+        'Writing H₂CO₃ instead of CO₂ + H₂O, or confusing chlorine (Cl₂) with chloride (Cl⁻).',
+      ],
+      checklist: [
+        'Only the species that change are shown',
+        'Every formula correct, including charges',
+        'Atoms and total charge balance',
+        'State symbol on every species',
+      ],
+    },
+  },
+
+  'dilution-aliquot': {
+    title: 'Dilution, Aliquot & Gravimetric Calculations',
+    unit: 'Unit 1.3 / 1.7',
+    summary: 'Follow a sample through dilution, pipetted portions, titration or precipitation, then scale back up to the original. Every question is randomised from a large pool, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Dilution</em> (c₁V₁ = c₂V₂, serial dilutions, standard solutions), <em>Aliquot Titrations</em> (purity, water of crystallisation, identifying a metal, household products) or <em>Gravimetric</em> (BaSO₄ and silver halide precipitates, heating to constant mass). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step of the chain in turn. Exam style asks only for the final answer, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> If your answer matches a known mistake (not scaling the aliquot, missing the dilution factor, using Ar instead of the precipitate&apos;s Mr) you get a targeted explanation instead of just &quot;wrong&quot;.</>,
+      <><strong>Question codes:</strong> Each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'n = c × V(cm³) ÷ 1000',
+        'c₁V₁ = c₂V₂   (dilution: moles of solute do not change)',
+        'Scale factor = V(flask) ÷ V(portion pipetted), e.g. 250 ÷ 25.0 = ×10',
+        'n(precipitate) = mass ÷ Mr(precipitate)   e.g. Mr(BaSO₄) = 233.4, Mr(AgCl) = 143.4',
+      ],
+      steps: [
+        'Moles of the standard solution used (titre) or of the precipitate weighed.',
+        'Use the balanced equation mole ratio to get moles of the substance in the portion.',
+        'Scale up from the portion to the whole flask (× flask volume ÷ portion volume).',
+        'If the original sample was itself diluted, divide by the ORIGINAL sample volume (not the flask volume) to get its concentration.',
+        'Convert to the quantity asked: mass (n × Mr), % purity, Mr, x in a hydrate, or Ar to identify a metal.',
+      ],
+    },
+    workedExample: {
+      question: '2.50 g of fertiliser containing (NH₄)₂SO₄ (Mr = 132.1) is dissolved and made up to 250 cm³. Excess BaCl₂(aq) is added to 25.0 cm³ of this solution, giving 0.395 g of BaSO₄ (Mr = 233.4). Calculate the % by mass of (NH₄)₂SO₄.',
+      steps: [
+        'n(BaSO₄) = 0.395 ÷ 233.4 = 1.69 × 10⁻³ mol (use Mr of BaSO₄, not Ar of S).',
+        'n(SO₄²⁻) in 25.0 cm³ = 1.69 × 10⁻³ mol, so n((NH₄)₂SO₄) in 25.0 cm³ = 1.69 × 10⁻³ mol.',
+        'Scale to 250 cm³ (×10): 1.69 × 10⁻² mol.',
+        'Mass = 1.69 × 10⁻² × 132.1 = 2.24 g.',
+        '% = 2.24 ÷ 2.50 × 100 = 89.4%.',
+      ],
+      answer: '89.4% (NH₄)₂SO₄',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not scaling up from the pipetted portion to the whole volumetric flask (the most frequently reported error).',
+        'Leaving out the dilution factor when asked for the concentration of the ORIGINAL undiluted sample.',
+        'Dividing a precipitate mass by Ar of one element (e.g. 35.5 for Cl) instead of Mr of the precipitate (AgCl = 143.4).',
+        'Giving the total final volume when asked for the volume of water to ADD.',
+      ],
+      checklist: [
+        'Every volume converted to dm³ before using n = c × V',
+        'Mole ratio from the balanced equation applied',
+        'Portion → flask scale factor applied before converting to mass, % or concentration',
+        'Precipitate moles calculated with the Mr of the whole precipitate',
+      ],
+    },
+  },
+
+  'le-chatelier': {
+    title: 'Le Chatelier Explanations',
+    unit: 'Unit 1.7 / 3.8',
+    summary: 'Predict which way the position of equilibrium shifts when temperature, pressure or concentration change (or a catalyst is added), decide the effect on Kc, then write the explanation and have it checked against mark-scheme points. Questions are randomised from a large pool of real and made-up equilibria.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Temperature</em>, <em>Pressure</em>, <em>Concentration &amp; Catalysts</em> or <em>Use the Data</em> (deduce the sign of ΔH or which side has fewer gas moles from yields, Kc values or colour changes). <em>Mixed</em> rotates through all of them.</>,
+      <><strong>Work through the steps:</strong> choose the direction of shift, the explanation that would score full marks, the effect on Kc and the effect on an amount or colour. Wrong choices that match a known exam error get targeted feedback.</>,
+      <><strong>Write it yourself:</strong> the final step asks for the written explanation. It is checked for the key marking points (direction, reference to the position of equilibrium, the reason) and flags phrases examiners penalise, such as &quot;the endothermic side&quot; or &quot;the system shifts&quot;. Re-mark as often as you like, and compare with the model answer.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Le Chatelier: if a change is made to a system at equilibrium, the position of equilibrium shifts to oppose (minimise) the change',
+        'Temperature ↑ → endothermic direction favoured; temperature ↓ → exothermic direction favoured',
+        'Pressure ↑ → side with fewer moles of GAS favoured (equal gas moles: no effect)',
+        'Only temperature changes Kc. Catalysts change neither the position nor Kc',
+      ],
+      steps: [
+        'Read the data given (ΔH sign, state symbols, yields, colours) before writing anything.',
+        'Say which way the POSITION OF EQUILIBRIUM shifts: to the left or to the right.',
+        'Give the reason: "in the endothermic direction", "to the side with fewer moles of gas", or "to use up / replace" the substance.',
+        'Link it to opposing the change (taking in heat, reducing the pressure, removing the added substance).',
+        'If asked about Kc: only a temperature change alters it. Position shifts right → Kc increases.',
+      ],
+    },
+    workedExample: {
+      question: 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   ΔH = −92 kJ mol⁻¹. State and explain the effect of increasing the temperature on the yield of ammonia and on Kc.',
+      steps: [
+        'The forward reaction is exothermic, so the backward reaction (to the left) is endothermic.',
+        'Increasing the temperature favours the endothermic direction, which takes in heat and so opposes the increase in temperature.',
+        'The position of equilibrium shifts to the left, so the yield of ammonia decreases.',
+        'More reactants and less product at equilibrium, so Kc decreases.',
+      ],
+      answer: 'Yield of NH₃ decreases; position of equilibrium shifts left (endothermic direction); Kc decreases.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Writing "the endothermic side" instead of "the endothermic direction" (penalised in several reports).',
+        'Writing "the system shifts" or "it moves right" without referring to the position of equilibrium.',
+        'Not explaining WHY the endothermic direction is favoured: link it to opposing the change.',
+        'Not using the data or diagram given, e.g. not quoting the trend in yield before drawing a conclusion.',
+        'Counting solids or liquids when deciding the effect of pressure; saying Kc changes with pressure or concentration.',
+        'Saying a catalyst shifts the equilibrium, or only defining a catalyst when asked about its effect.',
+      ],
+      checklist: [
+        'Direction stated as left or right',
+        'The words "position of equilibrium" used',
+        'Reason given: endothermic/exothermic direction, moles of gas, or using up/replacing a substance',
+        'Kc only changed by temperature',
       ],
     },
   },
@@ -1246,6 +1453,115 @@ export const howToGuides = {
         ':CN⁻ arrow originates on C lone pair and ends on C^δ+ (with C=O π → O)',
         'Aromatic horseshoe covers the 5 sp² carbons and opens toward the tetrahedral carbon',
         'C—H σ-bond electrons return inside the ring to restore aromaticity',
+      ],
+    },
+  },
+
+  'uncertainty-error': {
+    title: 'Measurement Uncertainty & % Error',
+    unit: 'Units 1, 3 & 5 (practical skills)',
+    summary: 'Work out percentage uncertainties from randomised burette, balance, thermometer, pipette and gas syringe readings, combine them into the total uncertainty of a result, and decide whether two results really differ. Common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Readings</em> (% uncertainty in a titre, ΔT, mass by difference, single-mark apparatus), <em>Total Uncertainty</em> (standard solution + titration, calorimetry, Mr of a gas), <em>Compare Results</em> (% difference vs % uncertainty, overlapping ranges) or <em>Precision &amp; s.f.</em> (burette readings, concordant titres, significant figures). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn. Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (not doubling ±0.05 cm³ for a titre, dividing by one reading, averaging instead of adding % uncertainties, 26.2 instead of 26.20) you get a targeted explanation.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        '% uncertainty = absolute uncertainty ÷ measured value × 100',
+        'Difference of two readings (titre, ΔT, mass by difference): absolute uncertainty = 2 × uncertainty per reading',
+        'Total % uncertainty in a result = sum of the % uncertainties of each measurement',
+        'Absolute uncertainty in a result = total % uncertainty ÷ 100 × result',
+        '% difference = |experimental − accepted| ÷ accepted × 100',
+      ],
+      steps: [
+        'Decide whether each measurement is a single reading (pipette, volumetric flask, measuring cylinder) or the difference between two readings (burette, thermometer, weighing by difference).',
+        'Find each absolute uncertainty, doubling for two readings, and divide by the measured quantity (not one reading) × 100.',
+        'Add the % uncertainties to get the total % uncertainty in the result.',
+        'Calculate the % difference from the accepted (or the other) value.',
+        'Compare: if % difference > total % uncertainty, the measurement uncertainty cannot explain the difference (systematic error, or a real difference).',
+      ],
+    },
+    workedExample: {
+      question: 'Burette readings 0.50 cm³ and 26.70 cm³ (each ±0.05 cm³); 25.0 cm³ pipette ±0.06 cm³. The concentration found is 0.0952 mol dm⁻³; the label says 0.100 mol dm⁻³. Is the difference due to measurement uncertainty?',
+      steps: [
+        'Titre = 26.70 − 0.50 = 26.20 cm³; uncertainty = 2 × 0.05 = ±0.10 cm³; % = 0.10 ÷ 26.20 × 100 = 0.38%.',
+        'Pipette (one reading): 0.06 ÷ 25.0 × 100 = 0.24%.',
+        'Total % uncertainty = 0.38 + 0.24 = 0.62%.',
+        '% difference = (0.100 − 0.0952) ÷ 0.100 × 100 = 4.8%.',
+        '4.8% > 0.62%, so the uncertainty in the apparatus cannot explain the difference.',
+      ],
+      answer: 'No: the difference (4.8%) is much larger than the total uncertainty (0.62%), so there is a systematic error or the label value is wrong.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not doubling ±0.05 cm³ for a titre or ±0.1 °C for ΔT (e.g. giving 0.19% instead of 0.38%).',
+        'Missing that weighing by difference uses two readings, or not converting ±0.5 mg to ±0.0005 g.',
+        'Discussing only the % difference or only the % uncertainty before concluding whether two results differ.',
+        'Recording burette readings or the mean titre to 1 d.p. (26.2 instead of 26.20), or ending in a digit other than 0 or 5.',
+        'Rounding a calculated answer to 1 significant figure.',
+      ],
+      checklist: [
+        'Two readings? Double the uncertainty',
+        'Divide by the measured quantity, then × 100',
+        'Add % uncertainties for the total',
+        'Compare % difference with total % uncertainty',
+        'Burette values to 2 d.p.; answers to sensible s.f.',
+      ],
+    },
+  },
+
+  'organic-fg-tests': {
+    title: 'Organic Functional-Group Tests',
+    unit: 'Units 2.5 – 4.5 & Unit 5',
+    summary: 'Choose the right reagent, describe the observation precisely and make the correct inference for alkenes, alcohols, aldehydes, ketones, carboxylic acids, phenols, halogenoalkanes and acyl chlorides.',
+    appletSteps: [
+      <><strong>Pick a mode:</strong> <em>Predict the observation</em>, <em>Make the inference</em>, <em>Reagent, observation, inference</em> (exam-style three-mark test), <em>Tell isomers apart</em>, <em>Identify the unknown</em>, or <em>Mixed</em> for a random blend.</>,
+      <><strong>Answer from the menus:</strong> each distractor is a real exam error (for example “iodoform” as a reagent, or a purple precipitate with FeCl₃), and choosing one explains why it would lose the mark.</>,
+      <><strong>Check, then move on:</strong> questions are drawn at random from over 80 compounds and are not repeated until the bank runs low.</>,
+      <><strong>Share a set:</strong> type a set code into the box to give a whole class the same sequence of questions.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Bromine water: orange → colourless (C=C); phenol also gives a white precipitate',
+        'Acidified K₂Cr₂O₇, warm: orange → green (1°/2° alcohol or aldehyde)',
+        '2,4-DNPH: yellow/orange precipitate (aldehyde or ketone)',
+        'Tollens’: silver mirror | Fehling’s: blue → brick-red precipitate (aldehyde only)',
+        'I₂ + NaOH(aq), warm: pale yellow precipitate of CHI₃ (CH₃CO– or CH₃CH(OH)–)',
+        'NaHCO₃(aq): effervescence, CO₂ turns limewater milky (–COOH) | FeCl₃(aq): purple colour (phenol)',
+        'Warm with NaOH(aq), add dilute HNO₃ then AgNO₃(aq): white / cream / yellow precipitate (C–Cl / C–Br / C–I)',
+      ],
+      steps: [
+        'Identify every functional group in the structure.',
+        'Choose the WJEC test that is specific to the group you need to show (or the group only one isomer has).',
+        'Name the reagent in full, with conditions such as “acidified” or “warm”.',
+        'State the observation completely: starting and final colour, and whether a precipitate or a solution forms.',
+        'Finish with the inference: the functional group that the observation shows.',
+      ],
+    },
+    workedExample: {
+      question: 'Give a test to distinguish pentan-2-one from pentan-3-one.',
+      steps: [
+        'Both are ketones, so 2,4-DNPH, Tollens’ and Fehling’s give the same results for both.',
+        'Only pentan-2-one has a CH₃CO– group.',
+        'Warm each with iodine and sodium hydroxide solution.',
+      ],
+      answer: 'Pentan-2-one gives a pale yellow precipitate (CHI₃); pentan-3-one gives no precipitate.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Naming “iodoform” as the reagent: it is the product. Use iodine and sodium hydroxide.',
+        'Writing “purple precipitate” with FeCl₃(aq): phenols give a purple colour in solution.',
+        'Saying a phenol only decolourises bromine water: you must also state the white precipitate.',
+        'Writing “turns green” for dichromate(VI): give the full change, orange to green.',
+        'Giving the observation without the inference, or inferring “halide ions” instead of a halogenoalkane.',
+        'Inferring “aldehyde or ketone” from a positive dichromate test: ketones are not oxidised.',
+      ],
+      checklist: [
+        'Reagent named in full, not the product',
+        'Observation includes start and end colours and states precipitate vs solution',
+        'Inference names the functional group in the organic compound',
       ],
     },
   },

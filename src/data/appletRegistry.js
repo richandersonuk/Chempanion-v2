@@ -6,11 +6,16 @@ const FormulasFromName = React.lazy(() => import('../applets/unit1/FormulasFromN
 const FormulaMaster = React.lazy(() => import('../applets/unit1/FormulaMaster').then(m => m.FormulaMaster ? { default: m.FormulaMaster } : m));
 const NuclearChemistry = React.lazy(() => import('../applets/unit1/NuclearChemistry').then(m => m.default ? { default: m.default } : m));
 const EmpiricalFormula = React.lazy(() => import('../applets/unit1/EmpiricalFormula').then(m => m.EmpiricalFormula ? { default: m.EmpiricalFormula } : m));
+const ReactingMasses = React.lazy(() => import('../applets/unit1/ReactingMasses').then(m => m.ReactingMasses ? { default: m.ReactingMasses } : m));
 const IdealGas = React.lazy(() => import('../applets/unit1/IdealGas').then(m => m.IdealGas ? { default: m.IdealGas } : m));
 const VSEPRShapes = React.lazy(() => import('../applets/unit1/VSEPRShapes').then(m => m.VSEPRShapes ? { default: m.VSEPRShapes } : m));
 const BondingIMFLab = React.lazy(() => import('../applets/unit1/BondingIMFLab').then(m => m.BondingIMFLab ? { default: m.BondingIMFLab } : m));
 const InorganicTests = React.lazy(() => import('../applets/unit1/InorganicTests').then(m => m.InorganicTests ? { default: m.InorganicTests } : m));
 const AcidBaseTitration = React.lazy(() => import('../applets/unit1/AcidBaseTitration').then(m => m.AcidBaseTitration ? { default: m.AcidBaseTitration } : m));
+const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquot').then(m => m.DilutionAliquot ? { default: m.DilutionAliquot } : m));
+const IonicEquations = React.lazy(() => import('../applets/unit1/IonicEquations').then(m => m.IonicEquations ? { default: m.IonicEquations } : m));
+const UncertaintyError = React.lazy(() => import('../applets/unit1/UncertaintyError').then(m => m.UncertaintyError ? { default: m.UncertaintyError } : m));
+const LeChatelier = React.lazy(() => import('../applets/unit1/LeChatelier').then(m => m.LeChatelier ? { default: m.LeChatelier } : m));
 
 // Unit 2 Dynamic Lazy Imports
 const ThermometricTitration = React.lazy(() => import('../applets/unit2/ThermometricTitration').then(m => m.ThermometricTitration ? { default: m.ThermometricTitration } : m));
@@ -37,6 +42,7 @@ const ChiralCenters = React.lazy(() => import('../applets/unit4/ChiralCenters').
 const MechanismMasterclass = React.lazy(() => import('../applets/unit4/MechanismMasterclass').then(m => m.MechanismMasterclass ? { default: m.MechanismMasterclass } : m));
 const OrganicSynthesis = React.lazy(() => import('../applets/unit4/OrganicSynthesis').then(m => m.OrganicSynthesis ? { default: m.OrganicSynthesis } : m));
 const SpectraInterpreter = React.lazy(() => import('../applets/unit4/SpectraInterpreter').then(m => m.SpectraInterpreter ? { default: m.SpectraInterpreter } : m));
+const OrganicFunctionalGroupTests = React.lazy(() => import('../applets/unit4/OrganicFunctionalGroupTests').then(m => m.default ? { default: m.default } : m));
 
 export const WJEC_UNIT_TITLES = {
   'Unit 1': 'The Language of Chemistry, Structure of Matter and Simple Reactions',
@@ -60,6 +66,7 @@ export const APPLETS = [
   { id: 'spectralab', label: 'Spectra Lab', short: 'Spectra Lab', unit: 'Unit 1.2', icon: '🌈', desc: 'Standalone interactive spectroscopy web application.', isExternal: true, url: 'https://spectralab.chempanion.uk' },
   { id: 'econfigs-game', label: 'Electron Configuration Game', short: 'Electron Configs', unit: 'Unit 1.2', icon: '⚡', desc: 'Interactive game practising s-, p-, and d-orbital electron configurations.', isExternal: true, url: 'https://games.alchemix.uk/econfigs' },
   { id: 'empirical-formula', label: 'Empirical & Molecular Formulas', short: 'Empirical', unit: 'Unit 1.3', icon: '🧮', desc: 'Convert mass composition properties into empirical and molecular formulas.', component: EmpiricalFormula, targetMastery: 10 },
+  { id: 'reacting-masses', label: 'Reacting Masses, Yield & Atom Economy', short: 'Reacting Masses', unit: 'Unit 1.3', icon: '⚖️', desc: 'Randomised reacting mass, % yield, atom economy, limiting reagent and gas volume problems with examiner-trap feedback.', component: ReactingMasses, targetMastery: 15 },
   { id: 'idealgas', label: 'Ideal Gas Calculations', short: 'Ideal Gas', unit: 'Unit 1.3', icon: '🎈', desc: 'Master pV = nRT variables with SI unit-conversion verification.', component: IdealGas, targetMastery: 10 },
   { id: 'vsepr-shapes', label: 'VSEPR Shapes & Polarity', short: 'VSEPR Shapes', unit: 'Unit 1.4', icon: '📐', desc: 'Count bonding and lone pairs to deduce 3D shapes, bond angles, coordinate ions, and molecular polarity.', component: VSEPRShapes, targetMastery: 10 },
   { id: 'bonding-imf-lab', label: 'Bonding Continuum & IMFs', short: 'Bonding & IMFs', unit: 'Unit 1.4 / 1.5', icon: '🔗', desc: 'Explore the ionic–covalent continuum, potential energy wells, boiling-point trends, and WJEC IMF exam challenges.', component: BondingIMFLab, targetMastery: 8 },
@@ -67,6 +74,8 @@ export const APPLETS = [
   { id: 'inorganic-tests', label: 'Qualitative Inorganic Analysis', short: 'Inorganic Tests', unit: 'Unit 1.6', icon: '🔬', desc: 'Deduce unknown salts using sequential flame, Group 2, carbonate, sulfate, and halide tests.', component: InorganicTests, targetMastery: 8 },
   { id: 'periodictable-lab', label: 'Periodic Table Lab', short: 'Periodic Table', unit: 'Unit 1.6', icon: '🧪', desc: 'Standalone interactive Unit 1.6 periodic trends, flame tests, and practicals lab.', isExternal: true, url: 'https://periodictable.chempanion.uk' },
   { id: 'titration', label: 'Acid-Base Titrations', short: 'Titrations', unit: 'Unit 1.7', icon: '🧪', desc: 'Solve classic standard neutralising calculation sequences.', component: AcidBaseTitration, targetMastery: 10 },
+  { id: 'dilution-aliquot', label: 'Dilution, Aliquot & Gravimetric Calculations', short: 'Dilution & Gravimetric', unit: 'Unit 1.3 / 1.7', icon: '⚗️', desc: 'Follow the sample through dilutions, pipetted portions, titrations and weighed precipitates, with randomised questions and exam-trap feedback.', component: DilutionAliquot, targetMastery: 12 },
+  { id: 'le-chatelier', label: 'Le Chatelier Explanations', short: 'Le Chatelier', unit: 'Unit 1.7 / 3.8', icon: '⚖️', desc: 'Randomised temperature, pressure, concentration and catalyst changes on real equilibria: predict the shift, the effect on Kc, and write mark-scheme explanations with examiner-trap feedback.', component: LeChatelier, targetMastery: 12 },
 
   // Unit 2
   { id: 'thermometric', label: 'Thermometric Titrations', short: 'Thermometric', unit: 'Unit 2.1', icon: '📈', desc: 'Extrapolate graph endpoint parameters and calculate accurate enthalpy changes.', component: ThermometricTitration, targetMastery: 5 },
@@ -98,6 +107,9 @@ export const APPLETS = [
   { id: 'spectra-interpreter', label: 'Combined Spectral Interpreter', short: 'NMR, IR & MS', unit: 'Unit 4.8', icon: '📊', desc: 'Identify unknown organic structures using Mass Spectrometry, IR, ¹³C NMR, and ¹H NMR splitting.', component: SpectraInterpreter, targetMastery: 6 },
 
   // Synoptic & Cross-Unit Labs
+  { id: 'ionic-equations', label: 'Ionic Equations', short: 'Ionic Equations', section: 'Synoptic', unit: 'Units 1.1, 1.6, 3.2 & Unit 5', icon: '⚡', desc: 'Mix two randomised reagents, predict the observation and build the net ionic equation with state symbols: precipitation, acids and carbonates, displacement and redox, with spectator-ion and charge-balance traps.', component: IonicEquations, targetMastery: 15 },
+  { id: 'uncertainty-error', label: 'Measurement Uncertainty & % Error', short: 'Uncertainty & % Error', section: 'Synoptic', unit: 'Units 1, 3 & 5 (practical skills)', icon: '📏', desc: 'Randomised burette, balance, thermometer and pipette data: % uncertainty (doubling for two readings), total uncertainty, % difference vs % error, and recording data to the right precision.', component: UncertaintyError, targetMastery: 12 },
+  { id: 'organic-fg-tests', label: 'Organic Functional-Group Tests', short: 'Organic Tests', section: 'Synoptic', unit: 'Units 2.5 – 4.5 & Unit 5', icon: '🧫', desc: 'Randomised reagent, observation and inference practice for alkenes, alcohols, carbonyls, acids, phenols and halogenoalkanes, plus telling isomers apart.', component: OrganicFunctionalGroupTests, targetMastery: 12 },
   { id: 'diagrams-lab', label: 'Chemistry Diagrams Lab', short: 'Diagrams Lab', section: 'Synoptic', unit: 'Units 1.4, 1.5, 3.3 & 3.4', icon: '📐', desc: 'Interactive VSEPR shapes, lattice structures, orbital diagrams, and inorganic geometry explorer across AS and A2.', isExternal: true, url: 'https://diagrams.chempanion.uk' },
   { id: 'mechanism-maestro', label: 'Mechanism Maestro', short: 'Mechanism Maestro', section: 'Synoptic', unit: 'Units 2 & 4 (AS / A2)', icon: '🎮', desc: 'Curly-arrow organic mechanism mastery game spanning AS and A2 reaction pathways.', isExternal: true, url: 'https://games.alchemix.uk/mechanism-maestro/' }
 ];
