@@ -653,6 +653,61 @@ export const howToGuides = {
     },
   },
 
+  'ionisation-energy': {
+    title: 'Ionisation Energy Explanations',
+    unit: 'Unit 1.2 / 1.6',
+    summary: 'Compare first ionisation energies and explain them, use successive ionisation energy data to deduce the group (and the number of shells), read first IE pattern graphs, and write ionisation equations and definitions. Written answers are checked against WJEC mark-scheme points. Questions are randomised from real and made-up data.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Compare First IEs</em> (across a period, down a group, the Group 3 and Group 6 dips, noble gas to Group 1), <em>Successive IEs</em> (tables or log graphs), <em>Pattern Graphs</em> (consecutive elements labelled with letters) or <em>Definitions &amp; Equations</em>. <em>Mixed</em> rotates through all of them.</>,
+      <><strong>Work through the steps:</strong> decide which is higher, which sub-shell the electron comes from, where the large increase is, or which equation is correct. Wrong choices that match a known exam error get targeted feedback.</>,
+      <><strong>Write it yourself:</strong> the final step asks for the written explanation or definition. It is checked for the key marking points and flags phrases examiners do not credit, such as &quot;effective nuclear charge&quot; on its own or &quot;extra stability of a full sub-shell&quot;. Re-mark as often as you like, and compare with the model answer.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'First IE: X(g) → X⁺(g) + e⁻ (one mole of electrons from one mole of gaseous atoms)',
+        'nth IE: X⁽ⁿ⁻¹⁾⁺(g) → Xⁿ⁺(g) + e⁻',
+        'Factors: nuclear charge (protons), distance of the outer electron (shell), shielding by inner electrons',
+        'Group = number of electrons removed before the first LARGE increase in successive IEs',
+      ],
+      steps: [
+        'Identify the comparison: same period, same group, Group 2→3, Group 5→6, or noble gas→Group 1.',
+        'Always talk about the OUTER electron.',
+        'Across a period: more protons, same shell, little extra shielding, so the outer electron is attracted more strongly.',
+        'Down a group: outer electron further from the nucleus and more shielded; this outweighs the extra protons.',
+        'Group 3 dip: outer electron in a p sub-shell, higher in energy than s. Group 6 dip: repulsion between paired p electrons.',
+        'Successive IEs: quote the LARGE increase, say the next electron is removed from a shell NEARER THE NUCLEUS, then give the group.',
+      ],
+    },
+    workedExample: {
+      question: 'The first five ionisation energies of element X are 738, 1451, 7733, 10543 and 13630 kJ mol⁻¹. Explain how the data show that X is in Group 2.',
+      steps: [
+        'The values increase steadily from the 1st to 2nd because each electron is removed from a more positive ion.',
+        'There is a large increase between the 2nd and 3rd ionisation energies.',
+        'The 3rd electron is removed from a new shell nearer to the nucleus, with less shielding, so it is attracted much more strongly.',
+        'So X has two electrons in its outer shell.',
+      ],
+      answer: 'Large increase between the 2nd and 3rd IEs → 3rd electron from a shell nearer the nucleus → 2 outer electrons → Group 2.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Using "effective nuclear charge" as a catch-all without saying what changes (protons, distance, shielding).',
+        '"Extra stability due to a full (sub-)shell" without explanation gains no credit.',
+        'Writing "more electrons" when you mean "more protons".',
+        'Not referring to "the outer electron".',
+        'Writing "increase" or "jump" instead of "LARGE increase" for successive IE data, or "new shell" without "nearer to the nucleus".',
+        'Using sub-shells to explain successive IE jumps (not accepted); thinking inner electrons are removed first.',
+        'Leaving out the gaseous state in definitions, or missing state symbols in ionisation equations.',
+      ],
+      checklist: [
+        'Outer electron mentioned',
+        'Protons / distance / shielding compared for both species',
+        'Anomaly explained by sub-shell or paired-electron repulsion',
+        'Definitions: energy required, one mole, gaseous',
+      ],
+    },
+  },
+
   thermometric: {
     title: 'Thermometric Titration & Cooling Curves',
     unit: 'Unit 2.1',
@@ -1508,6 +1563,62 @@ export const howToGuides = {
         'Two points far apart on the line',
         'Units converted (min → s, cm³ → mol)',
         'Arrhenius: gradient = −Ea/R, Ea in kJ mol⁻¹',
+      ],
+    },
+  },
+
+  'photon-spectra': {
+    title: 'Photon & Spectra Calculations',
+    unit: 'Unit 1.2',
+    summary: 'Practise the frequency, wavelength and energy calculations that appear on every Unit 1 paper: E = hf, c = fλ, converting nm to m, multiplying by the Avogadro constant and converting J to kJ mol⁻¹. Questions are randomised from emission lines, ionisation energies, hydrogen energy levels, bond enthalpies and coloured complex ions, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>One Photon</em> (frequency, energy and wavelength of a single photon, MHz conversions), <em>Per Mole</em> (kJ mol⁻¹ answers, wavelength from an ionisation energy, breaking bonds with light, counting photons) or <em>Spectra</em> (Lyman convergence limit and ionisation energy, hydrogen energy levels and series, comparing lines, origin of colour). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn (λ in m → f → E → per mole → kJ). Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Standard form:</strong> type answers such as 4.57e14 or 4.57 × 10^14, to 3 significant figures.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (λ left in nm, forgetting × Nₐ, not converting kJ to J, using h to find a frequency, f = λ ÷ c, Hz not converted to MHz) you get a targeted explanation instead of just &quot;wrong&quot;.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'c = fλ   so   f = c ÷ λ   (c = 3.00 × 10⁸ m s⁻¹, λ in metres)',
+        'E = hf = hc ÷ λ   (h = 6.63 × 10⁻³⁴ J s; energy of ONE photon)',
+        'Energy per mole = E × Nₐ   (Nₐ = 6.02 × 10²³ mol⁻¹), then ÷ 1000 for kJ mol⁻¹',
+        '1 nm = 1 × 10⁻⁹ m;   1 MHz = 1 × 10⁶ Hz;   1 kJ = 1000 J',
+        'Convergence limit of the Lyman series (n = ∞ → n = 1) = first ionisation energy of hydrogen',
+      ],
+      steps: [
+        'Convert the wavelength from nm to m (× 10⁻⁹).',
+        'Frequency: f = c ÷ λ (no Planck constant needed for this step).',
+        'Energy of one photon: E = hf.',
+        'For kJ mol⁻¹: multiply by Nₐ, then divide by 1000.',
+        'Working backwards from kJ mol⁻¹: × 1000, ÷ Nₐ, then f = E ÷ h and λ = c ÷ f; convert m back to nm (× 10⁹) if asked.',
+      ],
+    },
+    workedExample: {
+      question: 'The convergence limit of the Lyman series of hydrogen occurs at a wavelength of 91.2 nm. Calculate the ionisation energy of hydrogen in kJ mol⁻¹.',
+      steps: [
+        'λ = 91.2 × 10⁻⁹ m = 9.12 × 10⁻⁸ m.',
+        'f = c ÷ λ = 3.00 × 10⁸ ÷ 9.12 × 10⁻⁸ = 3.29 × 10¹⁵ Hz.',
+        'E = hf = 6.63 × 10⁻³⁴ × 3.29 × 10¹⁵ = 2.18 × 10⁻¹⁸ J (one atom).',
+        'Per mole: 2.18 × 10⁻¹⁸ × 6.02 × 10²³ = 1.31 × 10⁶ J mol⁻¹.',
+        '÷ 1000 = 1310 kJ mol⁻¹.',
+      ],
+      answer: '1310 kJ mol⁻¹ (the convergence limit corresponds to removing the electron completely from n = 1).',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Leaving the wavelength in nm (out by 10⁹), or not converting the final wavelength from m back to nm.',
+        'Forgetting to multiply by the Avogadro constant for a per-mole answer: examiners report only about a fifth of candidates did this on one recent paper.',
+        'Not converting kJ to J (or J to kJ), or missing the ÷ Nₐ step when starting from a molar energy.',
+        'Using the Planck constant to calculate a frequency from a wavelength, or rearranging c = fλ incorrectly.',
+        'Not realising that frequency and energy are inversely proportional to wavelength.',
+      ],
+      checklist: [
+        'λ in metres before using c = fλ',
+        'E = hf is for ONE photon',
+        '× Nₐ and ÷ 1000 for kJ mol⁻¹',
+        'Final unit as asked (nm, MHz, kJ mol⁻¹)',
+        'Answer to 3 significant figures',
       ],
     },
   },
