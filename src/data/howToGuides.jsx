@@ -220,6 +220,60 @@ export const howToGuides = {
     },
   },
 
+  'ram-isotopes': {
+    title: 'Relative Atomic Mass & Isotopes',
+    unit: 'Unit 1.3',
+    summary: 'Practise the relative atomic mass and isotope questions that appear on almost every Unit 1 paper: Aᵣ from mass spectra and percentage abundances, finding an unknown abundance with the 100 − x method, and interpreting the molecular ion peaks of chlorine and bromine compounds. Isotope abundances are randomised around real values, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Calculate RAM</em> (% abundance tables, mass spectra with relative peak heights, identifying an element from its ion and neutron numbers, mass spectrometer theory), <em>Find Abundance</em> (the 100 − x method, an unknown isotope mass, two unknowns with three or more isotopes) or <em>Cl &amp; Br Peaks</em> (Cl₂ and Br₂, M and M+2 peaks, molecules with two halogen atoms, deducing abundances from peak heights). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn. Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (a simple mean, dividing peak heights by 100, an Aᵣ outside the isotope masses, giving the other isotope&apos;s abundance, using 35.5 for a peak, forgetting the doubled middle peak) you get a targeted explanation.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Aᵣ = Σ(isotope mass × abundance) ÷ Σ(abundance)   (÷ 100 only when the abundances are percentages)',
+        'Two isotopes: Aᵣ × 100 = m₁x + m₂(100 − x)',
+        'Mass number = protons + neutrons;  for Xⁿ⁺, protons = electrons + n',
+        'One Cl atom: M : M+2 = 3 : 1;  one Br atom: M : M+2 = 1 : 1',
+        'Two atoms with isotope ratio a : b: three peaks in the ratio a² : 2ab : b² (Cl₂ 9 : 6 : 1, Br₂ 1 : 2 : 1)',
+      ],
+      steps: [
+        'Multiply each isotope mass by its abundance and add the results.',
+        'Divide by the total abundance and round as instructed.',
+        'Check that Aᵣ lies between the lightest and heaviest isotope masses, closest to the most abundant.',
+        'For an unknown abundance, call it x, write the other as (100 − x), expand and solve.',
+        'For halogen peaks, list every isotope combination, add their masses, and multiply the probabilities.',
+      ],
+    },
+    workedExample: {
+      question: 'A sample of barium contains two isotopes with relative isotopic masses 134.9 and 137.9. Its relative atomic mass is 137.3. Calculate the percentage abundance of the first isotope.',
+      steps: [
+        'Let the abundance of the 134.9 isotope be x %, so the other is (100 − x) %.',
+        '137.3 × 100 = 134.9x + 137.9(100 − x)',
+        '13730 = 134.9x + 13790 − 137.9x',
+        '−60 = −3x, so x = 20.',
+      ],
+      answer: '20 % (and 80 % of the 137.9 isotope: Aᵣ is close to 137.9, as expected).',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not realising that if one isotope is x % the other must be (100 − x) %: on one paper fewer than one in five candidates scored any marks.',
+        'Giving an Aᵣ outside the range of the isotope masses (for example 60.93 for antimony, whose isotopes are 121 and 123).',
+        'Dividing by 100 when the abundances are relative peak heights that do not add up to 100.',
+        'Not stating which isotope of chlorine is in a peak (for example ³⁵Cl₂ in PCl₂⁺), or leaving out the + charge.',
+        'Leaving "magnet" or "deflected" out of how ions are separated in the mass spectrometer.',
+      ],
+      checklist: [
+        'Weighted mean, not a simple mean',
+        'Divide by the total abundance',
+        'Aᵣ between the isotope masses',
+        'Isotope masses (35, 37), not 35.5, for peaks',
+        'Answer to the decimal places asked',
+      ],
+    },
+  },
+
   'reacting-masses': {
     title: 'Reacting Masses, Yield & Atom Economy',
     unit: 'Unit 1.3',

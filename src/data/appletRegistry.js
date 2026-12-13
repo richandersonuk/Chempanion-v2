@@ -16,6 +16,7 @@ const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquo
 const IonicEquations = React.lazy(() => import('../applets/unit1/IonicEquations').then(m => m.IonicEquations ? { default: m.IonicEquations } : m));
 const UncertaintyError = React.lazy(() => import('../applets/unit1/UncertaintyError').then(m => m.UncertaintyError ? { default: m.UncertaintyError } : m));
 const IonisationEnergy = React.lazy(() => import('../applets/unit1/IonisationEnergy').then(m => m.IonisationEnergy ? { default: m.IonisationEnergy } : m));
+const RamIsotopes = React.lazy(() => import('../applets/unit1/RamIsotopes').then(m => m.RamIsotopes ? { default: m.RamIsotopes } : m));
 const PhotonSpectra = React.lazy(() => import('../applets/unit1/PhotonSpectra').then(m => m.PhotonSpectra ? { default: m.PhotonSpectra } : m));
 const LeChatelier = React.lazy(() => import('../applets/unit1/LeChatelier').then(m => m.LeChatelier ? { default: m.LeChatelier } : m));
 
@@ -71,6 +72,7 @@ export const APPLETS = [
   { id: 'econfigs-game', label: 'Electron Configuration Game', short: 'Electron Configs', unit: 'Unit 1.2', icon: '⚡', desc: 'Interactive game practising s-, p-, and d-orbital electron configurations.', isExternal: true, url: 'https://games.alchemix.uk/econfigs' },
   { id: 'ionisation-energy', label: 'Ionisation Energy Explanations', short: 'Ionisation Energy', unit: 'Unit 1.2 / 1.6', icon: '⚡', desc: 'Randomised first IE comparisons (period, group, Group 3 and Group 6 dips), successive IE tables and log graphs to deduce the group, pattern graphs and IE equations, with written answers marked against WJEC mark-scheme points.', component: IonisationEnergy, targetMastery: 12 },
   { id: 'empirical-formula', label: 'Empirical & Molecular Formulas', short: 'Empirical', unit: 'Unit 1.3', icon: '🧮', desc: 'Convert mass composition properties into empirical and molecular formulas.', component: EmpiricalFormula, targetMastery: 10 },
+  { id: 'ram-isotopes', label: 'Relative Atomic Mass & Isotopes', short: 'RAM & Isotopes', unit: 'Unit 1.3', icon: '🧲', desc: 'Randomised Aᵣ from mass spectra and % abundances, the 100 − x method for unknown abundances and isotope masses, protons/neutrons/electrons, mass spectrometer theory, and Cl/Br molecular ion peak patterns (3 : 1, 9 : 6 : 1, 1 : 2 : 1), with examiner-trap feedback.', component: RamIsotopes, targetMastery: 12 },
   { id: 'reacting-masses', label: 'Reacting Masses, Yield & Atom Economy', short: 'Reacting Masses', unit: 'Unit 1.3', icon: '⚖️', desc: 'Randomised reacting mass, % yield, atom economy, limiting reagent and gas volume problems with examiner-trap feedback.', component: ReactingMasses, targetMastery: 15 },
   { id: 'idealgas', label: 'Ideal Gas Calculations', short: 'Ideal Gas', unit: 'Unit 1.3', icon: '🎈', desc: 'Master pV = nRT variables with SI unit-conversion verification.', component: IdealGas, targetMastery: 10 },
   { id: 'vsepr-shapes', label: 'VSEPR Shapes & Polarity', short: 'VSEPR Shapes', unit: 'Unit 1.4', icon: '📐', desc: 'Count bonding and lone pairs to deduce 3D shapes, bond angles, coordinate ions, and molecular polarity.', component: VSEPRShapes, targetMastery: 10 },
