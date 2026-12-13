@@ -1512,6 +1512,62 @@ export const howToGuides = {
     },
   },
 
+  'photon-spectra': {
+    title: 'Photon & Spectra Calculations',
+    unit: 'Unit 1.2',
+    summary: 'Practise the frequency, wavelength and energy calculations that appear on every Unit 1 paper: E = hf, c = fλ, converting nm to m, multiplying by the Avogadro constant and converting J to kJ mol⁻¹. Questions are randomised from emission lines, ionisation energies, hydrogen energy levels, bond enthalpies and coloured complex ions, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>One Photon</em> (frequency, energy and wavelength of a single photon, MHz conversions), <em>Per Mole</em> (kJ mol⁻¹ answers, wavelength from an ionisation energy, breaking bonds with light, counting photons) or <em>Spectra</em> (Lyman convergence limit and ionisation energy, hydrogen energy levels and series, comparing lines, origin of colour). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn (λ in m → f → E → per mole → kJ). Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Standard form:</strong> type answers such as 4.57e14 or 4.57 × 10^14, to 3 significant figures.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (λ left in nm, forgetting × Nₐ, not converting kJ to J, using h to find a frequency, f = λ ÷ c, Hz not converted to MHz) you get a targeted explanation instead of just &quot;wrong&quot;.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'c = fλ   so   f = c ÷ λ   (c = 3.00 × 10⁸ m s⁻¹, λ in metres)',
+        'E = hf = hc ÷ λ   (h = 6.63 × 10⁻³⁴ J s; energy of ONE photon)',
+        'Energy per mole = E × Nₐ   (Nₐ = 6.02 × 10²³ mol⁻¹), then ÷ 1000 for kJ mol⁻¹',
+        '1 nm = 1 × 10⁻⁹ m;   1 MHz = 1 × 10⁶ Hz;   1 kJ = 1000 J',
+        'Convergence limit of the Lyman series (n = ∞ → n = 1) = first ionisation energy of hydrogen',
+      ],
+      steps: [
+        'Convert the wavelength from nm to m (× 10⁻⁹).',
+        'Frequency: f = c ÷ λ (no Planck constant needed for this step).',
+        'Energy of one photon: E = hf.',
+        'For kJ mol⁻¹: multiply by Nₐ, then divide by 1000.',
+        'Working backwards from kJ mol⁻¹: × 1000, ÷ Nₐ, then f = E ÷ h and λ = c ÷ f; convert m back to nm (× 10⁹) if asked.',
+      ],
+    },
+    workedExample: {
+      question: 'The convergence limit of the Lyman series of hydrogen occurs at a wavelength of 91.2 nm. Calculate the ionisation energy of hydrogen in kJ mol⁻¹.',
+      steps: [
+        'λ = 91.2 × 10⁻⁹ m = 9.12 × 10⁻⁸ m.',
+        'f = c ÷ λ = 3.00 × 10⁸ ÷ 9.12 × 10⁻⁸ = 3.29 × 10¹⁵ Hz.',
+        'E = hf = 6.63 × 10⁻³⁴ × 3.29 × 10¹⁵ = 2.18 × 10⁻¹⁸ J (one atom).',
+        'Per mole: 2.18 × 10⁻¹⁸ × 6.02 × 10²³ = 1.31 × 10⁶ J mol⁻¹.',
+        '÷ 1000 = 1310 kJ mol⁻¹.',
+      ],
+      answer: '1310 kJ mol⁻¹ (the convergence limit corresponds to removing the electron completely from n = 1).',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Leaving the wavelength in nm (out by 10⁹), or not converting the final wavelength from m back to nm.',
+        'Forgetting to multiply by the Avogadro constant for a per-mole answer: examiners report only about a fifth of candidates did this on one recent paper.',
+        'Not converting kJ to J (or J to kJ), or missing the ÷ Nₐ step when starting from a molar energy.',
+        'Using the Planck constant to calculate a frequency from a wavelength, or rearranging c = fλ incorrectly.',
+        'Not realising that frequency and energy are inversely proportional to wavelength.',
+      ],
+      checklist: [
+        'λ in metres before using c = fλ',
+        'E = hf is for ONE photon',
+        '× Nₐ and ÷ 1000 for kJ mol⁻¹',
+        'Final unit as asked (nm, MHz, kJ mol⁻¹)',
+        'Answer to 3 significant figures',
+      ],
+    },
+  },
+
   'uncertainty-error': {
     title: 'Measurement Uncertainty & % Error',
     unit: 'Units 1, 3 & 5 (practical skills)',

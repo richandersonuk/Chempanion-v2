@@ -16,6 +16,7 @@ const DilutionAliquot = React.lazy(() => import('../applets/unit1/DilutionAliquo
 const IonicEquations = React.lazy(() => import('../applets/unit1/IonicEquations').then(m => m.IonicEquations ? { default: m.IonicEquations } : m));
 const UncertaintyError = React.lazy(() => import('../applets/unit1/UncertaintyError').then(m => m.UncertaintyError ? { default: m.UncertaintyError } : m));
 const IonisationEnergy = React.lazy(() => import('../applets/unit1/IonisationEnergy').then(m => m.IonisationEnergy ? { default: m.IonisationEnergy } : m));
+const PhotonSpectra = React.lazy(() => import('../applets/unit1/PhotonSpectra').then(m => m.PhotonSpectra ? { default: m.PhotonSpectra } : m));
 const LeChatelier = React.lazy(() => import('../applets/unit1/LeChatelier').then(m => m.LeChatelier ? { default: m.LeChatelier } : m));
 
 // Unit 2 Dynamic Lazy Imports
@@ -64,6 +65,7 @@ export const APPLETS = [
   { id: 'formulas-name', label: 'Formulas from Names', short: 'Name Formulas', unit: 'Unit 1.1', icon: '🏷️', desc: 'Convert systematic chemical names directly to formulas.', component: FormulasFromName, targetMastery: 10 },
   { id: 'formula-master', label: 'Ion formulas from compounds', short: 'Ions from compounds', unit: 'Unit 1.1', icon: '🧩', desc: 'Master advanced reverse operations: deduce names and split free ionic structures.', component: FormulaMaster, targetMastery: 10 },
   { id: 'nuclear-decay', label: 'Nuclear Decay Equations', short: 'Nuclear Decay', unit: 'Unit 1.2', icon: '☢️', desc: 'Balance alpha, beta, gamma, and electron capture equations.', component: NuclearChemistry, targetMastery: 10 },
+  { id: 'photon-spectra', label: 'Photon & Spectra Calculations', short: 'Photons & Spectra', unit: 'Unit 1.2', icon: '💡', desc: 'Randomised E = hf, c = fλ, × Nₐ and nm/kJ conversion problems on emission lines, the Lyman convergence limit, hydrogen energy levels, bond breaking and complex-ion colour, with examiner-trap feedback.', component: PhotonSpectra, targetMastery: 12 },
   { id: 'spectralab', label: 'Spectra Lab', short: 'Spectra Lab', unit: 'Unit 1.2', icon: '🌈', desc: 'Standalone interactive spectroscopy web application.', isExternal: true, url: 'https://spectralab.chempanion.uk' },
   { id: 'econfigs-game', label: 'Electron Configuration Game', short: 'Electron Configs', unit: 'Unit 1.2', icon: '⚡', desc: 'Interactive game practising s-, p-, and d-orbital electron configurations.', isExternal: true, url: 'https://games.alchemix.uk/econfigs' },
   { id: 'ionisation-energy', label: 'Ionisation Energy Explanations', short: 'Ionisation Energy', unit: 'Unit 1.2 / 1.6', icon: '⚡', desc: 'Randomised first IE comparisons (period, group, Group 3 and Group 6 dips), successive IE tables and log graphs to deduce the group, pattern graphs and IE equations, with written answers marked against WJEC mark-scheme points.', component: IonisationEnergy, targetMastery: 12 },
