@@ -1512,6 +1512,61 @@ export const howToGuides = {
     },
   },
 
+  'rates-graphs': {
+    title: 'Rates from Graphs',
+    unit: 'Units 2.2, 3.5 & Unit 5',
+    summary: 'Every question draws a fresh graph from a real rate law: draw tangents to find initial and instantaneous rates, calculate mean rates over an interval, use 1/t for clock reactions, deduce orders from tangents, half-lives and rate–concentration graphs, and find activation energy from an Arrhenius plot. Common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Tangents</em> (initial rate and rate at a chosen time, unit conversions, gas moles), <em>Mean Rate</em>, <em>Clock (1/t)</em>, <em>Orders</em> (two tangents, successive half-lives, rate–concentration graphs and k) or <em>Arrhenius</em> (ln k or ln(1/t) against 1/T). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Read the graph:</strong> tap or hover to show a crosshair with the coordinates; tapping close to a plotted cross snaps to it.</>,
+      <><strong>Draw tangents:</strong> drag the purple handle (or use the slider) to rotate your line until it just touches the curve at the marked point, then check it. The accurate tangent is then drawn for you to calculate from.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn; Exam style opens every part at once. Question codes reproduce the identical graph for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Rate at an instant = gradient of the tangent at that time (Δy ÷ Δx); initial rate = tangent at t = 0',
+        'Mean rate = change in quantity ÷ time interval',
+        'Clock reactions: rate ∝ 1/t (a fixed amount of product forms each time)',
+        'ln k = ln A − Ea/RT, so a graph of ln k against 1/T has gradient −Ea/R',
+        'Ea = −gradient × R (R = 8.31 J K⁻¹ mol⁻¹), then ÷ 1000 for kJ mol⁻¹',
+      ],
+      steps: [
+        'Read the axis labels first, including units and any scale factor such as 10⁻³.',
+        'For a rate at an instant, draw a tangent and use two points far apart on the tangent, never one point on the curve.',
+        'Convert units where asked: per minute ÷ 60 for per second; cm³ to mol with 24 000 cm³ mol⁻¹ at RTP; use the equation for ratios of rates.',
+        'For orders, compare rates when the concentration halves (or doubles): × 1 zero, × 2 first, × 4 second order. A constant half-life also shows first order.',
+        'For an Arrhenius plot, take the gradient of the best-fit line, remembering the 10⁻³ on the 1/T axis, then Ea = −gradient × R.',
+      ],
+    },
+    workedExample: {
+      question: 'A graph of ln k against 1/T (axis in 10⁻³ K⁻¹) has a best-fit line through (3.00, −1.20) and (3.40, −5.80). Find Ea.',
+      steps: [
+        'Δ(ln k) = −5.80 − (−1.20) = −4.60.',
+        'Δ(1/T) = (3.40 − 3.00) × 10⁻³ = 0.40 × 10⁻³ K⁻¹.',
+        'Gradient = −4.60 ÷ 0.40 × 10⁻³ = −11 500 K.',
+        'Ea = −gradient × R = 11 500 × 8.31 = 95 600 J mol⁻¹.',
+      ],
+      answer: 'Ea = 95.6 kJ mol⁻¹',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Dividing a concentration (or volume) read off the curve by the time instead of drawing a tangent.',
+        'Calculating the rate at the wrong point, e.g. not at t = 0 for an initial rate, or a mean over a longer period than asked.',
+        'Giving s⁻¹ units without dividing a per-minute rate by 60.',
+        'Using t instead of 1/t for clock reactions, or putting concentrations into the calculation.',
+        'Ignoring the 10⁻³ on the 1/T axis, or leaving Ea in J mol⁻¹.',
+        '"Fewer particles" is too vague: say the concentration falls, so there are fewer successful collisions per second.',
+      ],
+      checklist: [
+        'Axis units and scale factors read',
+        'Tangent drawn at the right time',
+        'Two points far apart on the line',
+        'Units converted (min → s, cm³ → mol)',
+        'Arrhenius: gradient = −Ea/R, Ea in kJ mol⁻¹',
+      ],
+    },
+  },
+
   'photon-spectra': {
     title: 'Photon & Spectra Calculations',
     unit: 'Unit 1.2',
