@@ -653,6 +653,61 @@ export const howToGuides = {
     },
   },
 
+  'ionisation-energy': {
+    title: 'Ionisation Energy Explanations',
+    unit: 'Unit 1.2 / 1.6',
+    summary: 'Compare first ionisation energies and explain them, use successive ionisation energy data to deduce the group (and the number of shells), read first IE pattern graphs, and write ionisation equations and definitions. Written answers are checked against WJEC mark-scheme points. Questions are randomised from real and made-up data.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Compare First IEs</em> (across a period, down a group, the Group 3 and Group 6 dips, noble gas to Group 1), <em>Successive IEs</em> (tables or log graphs), <em>Pattern Graphs</em> (consecutive elements labelled with letters) or <em>Definitions &amp; Equations</em>. <em>Mixed</em> rotates through all of them.</>,
+      <><strong>Work through the steps:</strong> decide which is higher, which sub-shell the electron comes from, where the large increase is, or which equation is correct. Wrong choices that match a known exam error get targeted feedback.</>,
+      <><strong>Write it yourself:</strong> the final step asks for the written explanation or definition. It is checked for the key marking points and flags phrases examiners do not credit, such as &quot;effective nuclear charge&quot; on its own or &quot;extra stability of a full sub-shell&quot;. Re-mark as often as you like, and compare with the model answer.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'First IE: X(g) → X⁺(g) + e⁻ (one mole of electrons from one mole of gaseous atoms)',
+        'nth IE: X⁽ⁿ⁻¹⁾⁺(g) → Xⁿ⁺(g) + e⁻',
+        'Factors: nuclear charge (protons), distance of the outer electron (shell), shielding by inner electrons',
+        'Group = number of electrons removed before the first LARGE increase in successive IEs',
+      ],
+      steps: [
+        'Identify the comparison: same period, same group, Group 2→3, Group 5→6, or noble gas→Group 1.',
+        'Always talk about the OUTER electron.',
+        'Across a period: more protons, same shell, little extra shielding, so the outer electron is attracted more strongly.',
+        'Down a group: outer electron further from the nucleus and more shielded; this outweighs the extra protons.',
+        'Group 3 dip: outer electron in a p sub-shell, higher in energy than s. Group 6 dip: repulsion between paired p electrons.',
+        'Successive IEs: quote the LARGE increase, say the next electron is removed from a shell NEARER THE NUCLEUS, then give the group.',
+      ],
+    },
+    workedExample: {
+      question: 'The first five ionisation energies of element X are 738, 1451, 7733, 10543 and 13630 kJ mol⁻¹. Explain how the data show that X is in Group 2.',
+      steps: [
+        'The values increase steadily from the 1st to 2nd because each electron is removed from a more positive ion.',
+        'There is a large increase between the 2nd and 3rd ionisation energies.',
+        'The 3rd electron is removed from a new shell nearer to the nucleus, with less shielding, so it is attracted much more strongly.',
+        'So X has two electrons in its outer shell.',
+      ],
+      answer: 'Large increase between the 2nd and 3rd IEs → 3rd electron from a shell nearer the nucleus → 2 outer electrons → Group 2.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Using "effective nuclear charge" as a catch-all without saying what changes (protons, distance, shielding).',
+        '"Extra stability due to a full (sub-)shell" without explanation gains no credit.',
+        'Writing "more electrons" when you mean "more protons".',
+        'Not referring to "the outer electron".',
+        'Writing "increase" or "jump" instead of "LARGE increase" for successive IE data, or "new shell" without "nearer to the nucleus".',
+        'Using sub-shells to explain successive IE jumps (not accepted); thinking inner electrons are removed first.',
+        'Leaving out the gaseous state in definitions, or missing state symbols in ionisation equations.',
+      ],
+      checklist: [
+        'Outer electron mentioned',
+        'Protons / distance / shielding compared for both species',
+        'Anomaly explained by sub-shell or paired-electron repulsion',
+        'Definitions: energy required, one mole, gaseous',
+      ],
+    },
+  },
+
   thermometric: {
     title: 'Thermometric Titration & Cooling Curves',
     unit: 'Unit 2.1',
