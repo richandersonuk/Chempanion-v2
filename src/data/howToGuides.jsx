@@ -220,6 +220,60 @@ export const howToGuides = {
     },
   },
 
+  'ram-isotopes': {
+    title: 'Relative Atomic Mass & Isotopes',
+    unit: 'Unit 1.3',
+    summary: 'Practise the relative atomic mass and isotope questions that appear on almost every Unit 1 paper: Aᵣ from mass spectra and percentage abundances, finding an unknown abundance with the 100 − x method, and interpreting the molecular ion peaks of chlorine and bromine compounds. Isotope abundances are randomised around real values, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Calculate RAM</em> (% abundance tables, mass spectra with relative peak heights, identifying an element from its ion and neutron numbers, mass spectrometer theory), <em>Find Abundance</em> (the 100 − x method, an unknown isotope mass, two unknowns with three or more isotopes) or <em>Cl &amp; Br Peaks</em> (Cl₂ and Br₂, M and M+2 peaks, molecules with two halogen atoms, deducing abundances from peak heights). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn. Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (a simple mean, dividing peak heights by 100, an Aᵣ outside the isotope masses, giving the other isotope&apos;s abundance, using 35.5 for a peak, forgetting the doubled middle peak) you get a targeted explanation.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Aᵣ = Σ(isotope mass × abundance) ÷ Σ(abundance)   (÷ 100 only when the abundances are percentages)',
+        'Two isotopes: Aᵣ × 100 = m₁x + m₂(100 − x)',
+        'Mass number = protons + neutrons;  for Xⁿ⁺, protons = electrons + n',
+        'One Cl atom: M : M+2 = 3 : 1;  one Br atom: M : M+2 = 1 : 1',
+        'Two atoms with isotope ratio a : b: three peaks in the ratio a² : 2ab : b² (Cl₂ 9 : 6 : 1, Br₂ 1 : 2 : 1)',
+      ],
+      steps: [
+        'Multiply each isotope mass by its abundance and add the results.',
+        'Divide by the total abundance and round as instructed.',
+        'Check that Aᵣ lies between the lightest and heaviest isotope masses, closest to the most abundant.',
+        'For an unknown abundance, call it x, write the other as (100 − x), expand and solve.',
+        'For halogen peaks, list every isotope combination, add their masses, and multiply the probabilities.',
+      ],
+    },
+    workedExample: {
+      question: 'A sample of barium contains two isotopes with relative isotopic masses 134.9 and 137.9. Its relative atomic mass is 137.3. Calculate the percentage abundance of the first isotope.',
+      steps: [
+        'Let the abundance of the 134.9 isotope be x %, so the other is (100 − x) %.',
+        '137.3 × 100 = 134.9x + 137.9(100 − x)',
+        '13730 = 134.9x + 13790 − 137.9x',
+        '−60 = −3x, so x = 20.',
+      ],
+      answer: '20 % (and 80 % of the 137.9 isotope: Aᵣ is close to 137.9, as expected).',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Not realising that if one isotope is x % the other must be (100 − x) %: on one paper fewer than one in five candidates scored any marks.',
+        'Giving an Aᵣ outside the range of the isotope masses (for example 60.93 for antimony, whose isotopes are 121 and 123).',
+        'Dividing by 100 when the abundances are relative peak heights that do not add up to 100.',
+        'Not stating which isotope of chlorine is in a peak (for example ³⁵Cl₂ in PCl₂⁺), or leaving out the + charge.',
+        'Leaving "magnet" or "deflected" out of how ions are separated in the mass spectrometer.',
+      ],
+      checklist: [
+        'Weighted mean, not a simple mean',
+        'Divide by the total abundance',
+        'Aᵣ between the isotope masses',
+        'Isotope masses (35, 37), not 35.5, for peaks',
+        'Answer to the decimal places asked',
+      ],
+    },
+  },
+
   'reacting-masses': {
     title: 'Reacting Masses, Yield & Atom Economy',
     unit: 'Unit 1.3',
@@ -649,6 +703,61 @@ export const howToGuides = {
         'The words "position of equilibrium" used',
         'Reason given: endothermic/exothermic direction, moles of gas, or using up/replacing a substance',
         'Kc only changed by temperature',
+      ],
+    },
+  },
+
+  'ionisation-energy': {
+    title: 'Ionisation Energy Explanations',
+    unit: 'Unit 1.2 / 1.6',
+    summary: 'Compare first ionisation energies and explain them, use successive ionisation energy data to deduce the group (and the number of shells), read first IE pattern graphs, and write ionisation equations and definitions. Written answers are checked against WJEC mark-scheme points. Questions are randomised from real and made-up data.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Compare First IEs</em> (across a period, down a group, the Group 3 and Group 6 dips, noble gas to Group 1), <em>Successive IEs</em> (tables or log graphs), <em>Pattern Graphs</em> (consecutive elements labelled with letters) or <em>Definitions &amp; Equations</em>. <em>Mixed</em> rotates through all of them.</>,
+      <><strong>Work through the steps:</strong> decide which is higher, which sub-shell the electron comes from, where the large increase is, or which equation is correct. Wrong choices that match a known exam error get targeted feedback.</>,
+      <><strong>Write it yourself:</strong> the final step asks for the written explanation or definition. It is checked for the key marking points and flags phrases examiners do not credit, such as &quot;effective nuclear charge&quot; on its own or &quot;extra stability of a full sub-shell&quot;. Re-mark as often as you like, and compare with the model answer.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'First IE: X(g) → X⁺(g) + e⁻ (one mole of electrons from one mole of gaseous atoms)',
+        'nth IE: X⁽ⁿ⁻¹⁾⁺(g) → Xⁿ⁺(g) + e⁻',
+        'Factors: nuclear charge (protons), distance of the outer electron (shell), shielding by inner electrons',
+        'Group = number of electrons removed before the first LARGE increase in successive IEs',
+      ],
+      steps: [
+        'Identify the comparison: same period, same group, Group 2→3, Group 5→6, or noble gas→Group 1.',
+        'Always talk about the OUTER electron.',
+        'Across a period: more protons, same shell, little extra shielding, so the outer electron is attracted more strongly.',
+        'Down a group: outer electron further from the nucleus and more shielded; this outweighs the extra protons.',
+        'Group 3 dip: outer electron in a p sub-shell, higher in energy than s. Group 6 dip: repulsion between paired p electrons.',
+        'Successive IEs: quote the LARGE increase, say the next electron is removed from a shell NEARER THE NUCLEUS, then give the group.',
+      ],
+    },
+    workedExample: {
+      question: 'The first five ionisation energies of element X are 738, 1451, 7733, 10543 and 13630 kJ mol⁻¹. Explain how the data show that X is in Group 2.',
+      steps: [
+        'The values increase steadily from the 1st to 2nd because each electron is removed from a more positive ion.',
+        'There is a large increase between the 2nd and 3rd ionisation energies.',
+        'The 3rd electron is removed from a new shell nearer to the nucleus, with less shielding, so it is attracted much more strongly.',
+        'So X has two electrons in its outer shell.',
+      ],
+      answer: 'Large increase between the 2nd and 3rd IEs → 3rd electron from a shell nearer the nucleus → 2 outer electrons → Group 2.',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Using "effective nuclear charge" as a catch-all without saying what changes (protons, distance, shielding).',
+        '"Extra stability due to a full (sub-)shell" without explanation gains no credit.',
+        'Writing "more electrons" when you mean "more protons".',
+        'Not referring to "the outer electron".',
+        'Writing "increase" or "jump" instead of "LARGE increase" for successive IE data, or "new shell" without "nearer to the nucleus".',
+        'Using sub-shells to explain successive IE jumps (not accepted); thinking inner electrons are removed first.',
+        'Leaving out the gaseous state in definitions, or missing state symbols in ionisation equations.',
+      ],
+      checklist: [
+        'Outer electron mentioned',
+        'Protons / distance / shielding compared for both species',
+        'Anomaly explained by sub-shell or paired-electron repulsion',
+        'Definitions: energy required, one mole, gaseous',
       ],
     },
   },
@@ -1453,6 +1562,117 @@ export const howToGuides = {
         ':CN⁻ arrow originates on C lone pair and ends on C^δ+ (with C=O π → O)',
         'Aromatic horseshoe covers the 5 sp² carbons and opens toward the tetrahedral carbon',
         'C—H σ-bond electrons return inside the ring to restore aromaticity',
+      ],
+    },
+  },
+
+  'rates-graphs': {
+    title: 'Rates from Graphs',
+    unit: 'Units 2.2, 3.5 & Unit 5',
+    summary: 'Every question draws a fresh graph from a real rate law: draw tangents to find initial and instantaneous rates, calculate mean rates over an interval, use 1/t for clock reactions, deduce orders from tangents, half-lives and rate–concentration graphs, and find activation energy from an Arrhenius plot. Common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>Tangents</em> (initial rate and rate at a chosen time, unit conversions, gas moles), <em>Mean Rate</em>, <em>Clock (1/t)</em>, <em>Orders</em> (two tangents, successive half-lives, rate–concentration graphs and k) or <em>Arrhenius</em> (ln k or ln(1/t) against 1/T). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Read the graph:</strong> tap or hover to show a crosshair with the coordinates; tapping close to a plotted cross snaps to it.</>,
+      <><strong>Draw tangents:</strong> drag the purple handle (or use the slider) to rotate your line until it just touches the curve at the marked point, then check it. The accurate tangent is then drawn for you to calculate from.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn; Exam style opens every part at once. Question codes reproduce the identical graph for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'Rate at an instant = gradient of the tangent at that time (Δy ÷ Δx); initial rate = tangent at t = 0',
+        'Mean rate = change in quantity ÷ time interval',
+        'Clock reactions: rate ∝ 1/t (a fixed amount of product forms each time)',
+        'ln k = ln A − Ea/RT, so a graph of ln k against 1/T has gradient −Ea/R',
+        'Ea = −gradient × R (R = 8.31 J K⁻¹ mol⁻¹), then ÷ 1000 for kJ mol⁻¹',
+      ],
+      steps: [
+        'Read the axis labels first, including units and any scale factor such as 10⁻³.',
+        'For a rate at an instant, draw a tangent and use two points far apart on the tangent, never one point on the curve.',
+        'Convert units where asked: per minute ÷ 60 for per second; cm³ to mol with 24 000 cm³ mol⁻¹ at RTP; use the equation for ratios of rates.',
+        'For orders, compare rates when the concentration halves (or doubles): × 1 zero, × 2 first, × 4 second order. A constant half-life also shows first order.',
+        'For an Arrhenius plot, take the gradient of the best-fit line, remembering the 10⁻³ on the 1/T axis, then Ea = −gradient × R.',
+      ],
+    },
+    workedExample: {
+      question: 'A graph of ln k against 1/T (axis in 10⁻³ K⁻¹) has a best-fit line through (3.00, −1.20) and (3.40, −5.80). Find Ea.',
+      steps: [
+        'Δ(ln k) = −5.80 − (−1.20) = −4.60.',
+        'Δ(1/T) = (3.40 − 3.00) × 10⁻³ = 0.40 × 10⁻³ K⁻¹.',
+        'Gradient = −4.60 ÷ 0.40 × 10⁻³ = −11 500 K.',
+        'Ea = −gradient × R = 11 500 × 8.31 = 95 600 J mol⁻¹.',
+      ],
+      answer: 'Ea = 95.6 kJ mol⁻¹',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Dividing a concentration (or volume) read off the curve by the time instead of drawing a tangent.',
+        'Calculating the rate at the wrong point, e.g. not at t = 0 for an initial rate, or a mean over a longer period than asked.',
+        'Giving s⁻¹ units without dividing a per-minute rate by 60.',
+        'Using t instead of 1/t for clock reactions, or putting concentrations into the calculation.',
+        'Ignoring the 10⁻³ on the 1/T axis, or leaving Ea in J mol⁻¹.',
+        '"Fewer particles" is too vague: say the concentration falls, so there are fewer successful collisions per second.',
+      ],
+      checklist: [
+        'Axis units and scale factors read',
+        'Tangent drawn at the right time',
+        'Two points far apart on the line',
+        'Units converted (min → s, cm³ → mol)',
+        'Arrhenius: gradient = −Ea/R, Ea in kJ mol⁻¹',
+      ],
+    },
+  },
+
+  'photon-spectra': {
+    title: 'Photon & Spectra Calculations',
+    unit: 'Unit 1.2',
+    summary: 'Practise the frequency, wavelength and energy calculations that appear on every Unit 1 paper: E = hf, c = fλ, converting nm to m, multiplying by the Avogadro constant and converting J to kJ mol⁻¹. Questions are randomised from emission lines, ionisation energies, hydrogen energy levels, bond enthalpies and coloured complex ions, and common exam errors get specific feedback.',
+    appletSteps: [
+      <><strong>Pick Practice Mode:</strong> <em>One Photon</em> (frequency, energy and wavelength of a single photon, MHz conversions), <em>Per Mole</em> (kJ mol⁻¹ answers, wavelength from an ionisation energy, breaking bonds with light, counting photons) or <em>Spectra</em> (Lyman convergence limit and ionisation energy, hydrogen energy levels and series, comparing lines, origin of colour). <em>Mixed</em> rotates through every scenario type.</>,
+      <><strong>Guided or Exam style:</strong> Guided checks each step in turn (λ in m → f → E → per mole → kJ). Exam style opens every part at once, then shows the full worked solution.</>,
+      <><strong>Standard form:</strong> type answers such as 4.57e14 or 4.57 × 10^14, to 3 significant figures.</>,
+      <><strong>Learn from traps:</strong> if your answer matches a known mistake (λ left in nm, forgetting × Nₐ, not converting kJ to J, using h to find a frequency, f = λ ÷ c, Hz not converted to MHz) you get a targeted explanation instead of just &quot;wrong&quot;.</>,
+      <><strong>Question codes:</strong> each question has a code. Load a code to reproduce exactly the same question, e.g. for a whole class.</>,
+    ],
+    examMethod: {
+      formulas: [
+        'c = fλ   so   f = c ÷ λ   (c = 3.00 × 10⁸ m s⁻¹, λ in metres)',
+        'E = hf = hc ÷ λ   (h = 6.63 × 10⁻³⁴ J s; energy of ONE photon)',
+        'Energy per mole = E × Nₐ   (Nₐ = 6.02 × 10²³ mol⁻¹), then ÷ 1000 for kJ mol⁻¹',
+        '1 nm = 1 × 10⁻⁹ m;   1 MHz = 1 × 10⁶ Hz;   1 kJ = 1000 J',
+        'Convergence limit of the Lyman series (n = ∞ → n = 1) = first ionisation energy of hydrogen',
+      ],
+      steps: [
+        'Convert the wavelength from nm to m (× 10⁻⁹).',
+        'Frequency: f = c ÷ λ (no Planck constant needed for this step).',
+        'Energy of one photon: E = hf.',
+        'For kJ mol⁻¹: multiply by Nₐ, then divide by 1000.',
+        'Working backwards from kJ mol⁻¹: × 1000, ÷ Nₐ, then f = E ÷ h and λ = c ÷ f; convert m back to nm (× 10⁹) if asked.',
+      ],
+    },
+    workedExample: {
+      question: 'The convergence limit of the Lyman series of hydrogen occurs at a wavelength of 91.2 nm. Calculate the ionisation energy of hydrogen in kJ mol⁻¹.',
+      steps: [
+        'λ = 91.2 × 10⁻⁹ m = 9.12 × 10⁻⁸ m.',
+        'f = c ÷ λ = 3.00 × 10⁸ ÷ 9.12 × 10⁻⁸ = 3.29 × 10¹⁵ Hz.',
+        'E = hf = 6.63 × 10⁻³⁴ × 3.29 × 10¹⁵ = 2.18 × 10⁻¹⁸ J (one atom).',
+        'Per mole: 2.18 × 10⁻¹⁸ × 6.02 × 10²³ = 1.31 × 10⁶ J mol⁻¹.',
+        '÷ 1000 = 1310 kJ mol⁻¹.',
+      ],
+      answer: '1310 kJ mol⁻¹ (the convergence limit corresponds to removing the electron completely from n = 1).',
+    },
+    examinerTips: {
+      pitfalls: [
+        'Leaving the wavelength in nm (out by 10⁹), or not converting the final wavelength from m back to nm.',
+        'Forgetting to multiply by the Avogadro constant for a per-mole answer: examiners report only about a fifth of candidates did this on one recent paper.',
+        'Not converting kJ to J (or J to kJ), or missing the ÷ Nₐ step when starting from a molar energy.',
+        'Using the Planck constant to calculate a frequency from a wavelength, or rearranging c = fλ incorrectly.',
+        'Not realising that frequency and energy are inversely proportional to wavelength.',
+      ],
+      checklist: [
+        'λ in metres before using c = fλ',
+        'E = hf is for ONE photon',
+        '× Nₐ and ÷ 1000 for kJ mol⁻¹',
+        'Final unit as asked (nm, MHz, kJ mol⁻¹)',
+        'Answer to 3 significant figures',
       ],
     },
   },

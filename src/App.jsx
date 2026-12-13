@@ -51,18 +51,20 @@ const getAppletFromLocation = () => {
 };
 
 // --- PLATFORM UPDATES ---
-// List ONLY the applets added in the latest batch (replace, don't append).
-// At most three are named; any more are summarised as ", and more."
+// Rik (Dec 2026): list the four most recent applets (replace, don't append).
+// At most MAX_NAMED_UPDATES are named; any more are summarised as ", and more."
 const SITE_URL = 'https://chempanion.uk';
 // Ids not yet in the registry are skipped, so sibling applets can be listed before they merge.
-const LATEST_UPDATE_IDS = ['uncertainty-error', 'ionic-equations', 'le-chatelier'];
+// Most recent first: gap applets #10, #9, #8 and #7 (Dec 2026).
+const LATEST_UPDATE_IDS = ['ram-isotopes', 'rates-graphs', 'photon-spectra', 'ionisation-energy'];
+const MAX_NAMED_UPDATES = 4;
 
 const LatestUpdatesText = ({ onNavigate }) => {
   const items = LATEST_UPDATE_IDS
     .map((id) => SORTED_APPLETS.find((a) => a.id === id))
     .filter(Boolean);
-  const shown = items.slice(0, 3);
-  const more = items.length > 3;
+  const shown = items.slice(0, MAX_NAMED_UPDATES);
+  const more = items.length > MAX_NAMED_UPDATES;
   return (
     <>
       Latest Updates: Added{' '}
