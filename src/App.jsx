@@ -55,7 +55,8 @@ const getAppletFromLocation = () => {
 // At most three are named; any more are summarised as ", and more."
 const SITE_URL = 'https://chempanion.uk';
 // Ids not yet in the registry are skipped, so sibling applets can be listed before they merge.
-const LATEST_UPDATE_IDS = ['uncertainty-error', 'ionic-equations', 'le-chatelier'];
+// Batch 3 (Dec 2026): photon-spectra + the ionisation-energy and rates-from-graphs applets.
+const LATEST_UPDATE_IDS = ['photon-spectra', 'ionisation-energy'];
 
 const LatestUpdatesText = ({ onNavigate }) => {
   const items = LATEST_UPDATE_IDS
