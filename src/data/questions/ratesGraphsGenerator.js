@@ -75,7 +75,7 @@ const scalePrefix = (e) => (e === 0 ? '' : `10${sup(e)} `);
 /* Graph geometry (shared with the RateGraph component)                */
 /* ------------------------------------------------------------------ */
 
-export const GRAPH_DIMS = { W: 360, H: 272, L: 54, R: 14, T: 14, B: 46 };
+export const GRAPH_DIMS = { W: 360, H: 276, L: 58, R: 14, T: 14, B: 48 };
 export const PLOT_W = GRAPH_DIMS.W - GRAPH_DIMS.L - GRAPH_DIMS.R;
 export const PLOT_H = GRAPH_DIMS.H - GRAPH_DIMS.T - GRAPH_DIMS.B;
 

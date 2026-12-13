@@ -139,13 +139,13 @@ const RateGraph = ({ graph, visibleTangents = [], student = null, onStudentAngle
 
         {/* Tick labels */}
         {xTicks.map((v) => (
-          <text key={`xl${v}`} x={sx(v)} y={T + PLOT_H + 13} fontSize="9.5" textAnchor="middle" fill="#334155" fontWeight="600">{fmtTick(v, ax.major)}</text>
+          <text key={`xl${v}`} x={sx(v)} y={T + PLOT_H + 13} fontSize="11" textAnchor="middle" fill="#334155" fontWeight="600">{fmtTick(v, ax.major)}</text>
         ))}
         {yTicks.map((v) => (
-          <text key={`yl${v}`} x={L - 5} y={sy(v) + 3.2} fontSize="9.5" textAnchor="end" fill="#334155" fontWeight="600">{fmtTick(v, ay.major)}</text>
+          <text key={`yl${v}`} x={L - 5} y={sy(v) + 3.2} fontSize="11" textAnchor="end" fill="#334155" fontWeight="600">{fmtTick(v, ay.major)}</text>
         ))}
-        <text x={L + PLOT_W / 2} y={H - 8} fontSize="10.5" textAnchor="middle" fill="#0f172a" fontWeight="700">{ax.label}</text>
-        <text x={12} y={T + PLOT_H / 2} fontSize="10.5" textAnchor="middle" fill="#0f172a" fontWeight="700" transform={`rotate(-90 12 ${T + PLOT_H / 2})`}>{ay.label}</text>
+        <text x={L + PLOT_W / 2} y={H - 8} fontSize="12" textAnchor="middle" fill="#0f172a" fontWeight="700">{ax.label}</text>
+        <text x={12} y={T + PLOT_H / 2} fontSize="12" textAnchor="middle" fill="#0f172a" fontWeight="700" transform={`rotate(-90 12 ${T + PLOT_H / 2})`}>{ay.label}</text>
 
         <g clipPath={`url(#${clipId})`}>
           {/* Curve / best-fit line */}
