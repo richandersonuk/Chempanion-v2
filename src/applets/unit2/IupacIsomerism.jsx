@@ -618,7 +618,7 @@ export default function IupacIsomerism({ onComplete }) {
   };
 
   React.useEffect(() => {
-    generateProblem('ez_isomerism');
+    generateProblem('iupac_naming');
   }, []);
 
   const ezOutcomeOptions = useMemo(
