@@ -559,7 +559,7 @@ export default function IupacIsomerism({ onComplete }) {
   const [feedback, setFeedback] = useState(null);
 
   const generateProblem = (forcedMode = null) => {
-    const modes = ['ez_isomerism', 'iupac_naming', 'structural_isomers'];
+    const modes = ['iupac_naming', 'ez_isomerism', 'structural_isomers'];
     const selection = forcedMode || mode;
     const targetMode =
       selection === 'random' ? modes[Math.floor(Math.random() * modes.length)] : selection;
