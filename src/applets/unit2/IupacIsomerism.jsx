@@ -774,16 +774,17 @@ export default function IupacIsomerism({ onComplete }) {
       <AdaptivePicker
         label="Choose Practice Mode"
         options={[
+                 {
+            value: 'iupac_naming',
+            label: 'Systematic IUPAC Naming',
+            shortLabel: 'IUPAC Naming',
+          },
           {
             value: 'ez_isomerism',
             label: 'E/Z Stereoisomerism & CIP Priority',
             shortLabel: 'E/Z & CIP Priority',
           },
-          {
-            value: 'iupac_naming',
-            label: 'Systematic IUPAC Naming',
-            shortLabel: 'IUPAC Naming',
-          },
+  
           {
             value: 'structural_isomers',
             label: 'Structural Isomer Classification',
