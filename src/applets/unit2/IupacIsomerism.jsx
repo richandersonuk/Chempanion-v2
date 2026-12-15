@@ -154,7 +154,7 @@ const IUPAC_PROBLEMS = [
     answer: '2-methylbutane',
     chainLen: '4 (but-)',
     suffix: '-ane',
-    hint: 'Longest continuous chain is 4 carbons; number from the end giving the methyl branch locant 2 rather than 3.',
+    hint: 'Longest continuous chain is 4 carbons; number from the end giving the methyl branch position number 2 rather than 3.',
     reversedNumTrap: '3-methylbutane',
     nodes: [
       { label: 'CH₃', x: 55, y: 110 },
@@ -169,7 +169,7 @@ const IUPAC_PROBLEMS = [
     answer: '2,3-dimethylbutane',
     chainLen: '4 (but-)',
     suffix: '-ane',
-    hint: 'Four-carbon longest chain with two identical methyl groups on C2 and C3 (use di- prefix with comma-separated locants).',
+    hint: 'Four-carbon longest chain with two identical methyl groups on C2 and C3 (use di- prefix with comma-separated position numbers).',
     nodes: [
       { label: 'CH₃', x: 55, y: 105 },
       { label: 'CH', x: 130, y: 105 },
@@ -186,7 +186,7 @@ const IUPAC_PROBLEMS = [
     answer: '2-bromo-3-methylbutane',
     chainLen: '4 (but-)',
     suffix: '-ane',
-    hint: 'Longest chain is 4 carbons; list substituent prefixes strictly alphabetically (bromo before methyl), numbering so the lowest locant set is 2,3 with bromo at C2.',
+    hint: 'Longest chain is 4 carbons; list substituent prefixes strictly alphabetically (bromo before methyl), numbering so the lowest position numbering is 2,3 with bromo at C2.',
     reversedAlphaTrap: '3-methyl-2-bromobutane',
     nodes: [
       { label: 'CH₃', x: 55, y: 105 },
@@ -333,7 +333,7 @@ const ISOMER_PAIRS = [
     bName: 'CH₃CH₂CH(OH)CH₃',
     bSub: '(Butan-2-ol)',
     type: 'position',
-    hint: 'Both molecules share the same 4-carbon unbranched skeleton and —OH functional group; only the locant shifts.',
+    hint: 'Both molecules share the same 4-carbon unbranched skeleton and —OH functional group; only the position number shifts.',
     summary: 'Position isomerism: the —OH group sits on C1 vs C2 of the same carbon chain.',
   },
   {
@@ -635,7 +635,7 @@ export default function IupacIsomerism({ onComplete }) {
     () =>
       shuffleArray([
         { id: 'chain', label: 'Chain isomerism (same functional group, different carbon branching)' },
-        { id: 'position', label: 'Position isomerism (same chain & functional group, different locant)' },
+        { id: 'position', label: 'Position isomerism (same chain & functional group, different position number)' },
         { id: 'functional', label: 'Functional group isomerism (same formula, different functional group)' },
         { id: 'not_isomers', label: 'Not structural isomers (different formula or identical molecule)' },
       ]),
@@ -725,7 +725,7 @@ export default function IupacIsomerism({ onComplete }) {
       } else if (problem.reversedNumTrap && cleaned === normalizeName(problem.reversedNumTrap)) {
         setFeedback({
           isCorrect: false,
-          msg: 'WJEC Locant Direction Trap! Number the parent chain from the end that gives the principal functional group (or lowest overall substituent set) the smallest number.',
+          msg: 'WJEC Position Number Direction Trap! Number the parent chain from the end that gives the principal functional group (or lowest overall substituent set) the smallest number.',
         });
       } else if (problem.reversedAlphaTrap && cleaned === normalizeName(problem.reversedAlphaTrap)) {
         setFeedback({
@@ -735,7 +735,7 @@ export default function IupacIsomerism({ onComplete }) {
       } else {
         setFeedback({
           isCorrect: false,
-          msg: 'Check your IUPAC locant numbers, commas between numbers, hyphens between numbers and letters, and alphabetical substituent ordering.',
+          msg: 'Check your IUPAC position numbers, commas between numbers, hyphens between numbers and letters, and alphabetical substituent ordering.',
         });
       }
       return;
@@ -753,7 +753,7 @@ export default function IupacIsomerism({ onComplete }) {
       } else {
         setFeedback({
           isCorrect: false,
-          msg: 'Not quite. Check first whether both structures actually have identical molecular formulas and distinct connectivity, then compare carbon skeleton branching, locant position, and functional group class.',
+          msg: 'Not quite. Check first whether both structures actually have identical molecular formulas and distinct connectivity, then compare carbon skeleton branching, position number, and functional group class.',
         });
       }
     }
@@ -806,6 +806,15 @@ export default function IupacIsomerism({ onComplete }) {
       <div className="applet-workbench">
         {/* Left Sticky Workbench Column: Structure Visualiser */}
         <div className="applet-workbench-sticky space-y-3">
+                 {state.subMode === 'iupac_naming' && (
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <span className="block text-[10px] font-black tracking-widest text-[#326fa0]">
+                WJEC Unit 2.4 • Deduce Systematic IUPAC Name
+              </span>
+              <IupacStructureSvg problem={state.problem} />
+            </div>
+          )}
+          
           {state.subMode === 'ez_isomerism' && (
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
@@ -827,14 +836,7 @@ export default function IupacIsomerism({ onComplete }) {
             </div>
           )}
 
-          {state.subMode === 'iupac_naming' && (
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-              <span className="block text-[10px] font-black tracking-widest text-[#326fa0]">
-                WJEC Unit 2.4 • Deduce Systematic IUPAC Name
-              </span>
-              <IupacStructureSvg problem={state.problem} />
-            </div>
-          )}
+   
 
           {state.subMode === 'structural_isomers' && (
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
