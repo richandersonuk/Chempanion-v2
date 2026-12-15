@@ -544,7 +544,7 @@ function IupacStructureSvg({ problem }) {
 }
 
 export default function IupacIsomerism({ onComplete }) {
-  const [mode, setMode] = useState('ez_isomerism');
+  const [mode, setMode] = useState('iupac_naming');
   const [state, setState] = useState(null);
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [showHint, setShowHint] = useState(false);
