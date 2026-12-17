@@ -87,6 +87,18 @@
       "color": "#fc0390",
       "glow": "#fa52b1",
       "bondOrder": 1
+    }, {
+      "id": "magnisci",
+      "symbol": "Ms",
+      "atomicNumber": "07",
+      "name": "MagniSci",
+      "subtitle": "Science Scale and Magnitude Puzzles",
+      "description": "Various scale of scientific quantities comparison game modes.",
+      "url": "https://magnisci.chempanion.uk",
+      "hosts": ["magnisci.chempanion.uk"],
+      "color": "rgba(34, 211, 238, 0.45);",
+      "glow": "rgba(34, 211, 238, 0.65);",
+      "bondOrder": 1
     },
     ],
   };
