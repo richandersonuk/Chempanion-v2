@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "hubTitle": "CHEMpanion Network",
   "hubSubtitle": "Connected Chemistry Suite",
   "sites": [
@@ -90,8 +90,8 @@
       "description": "Various scale of scientific quantities comparison game modes.",
       "url": "https://magnisci.chempanion.uk",
       "hosts": ["magnisci.chempanion.uk"],
-      "color": "rgba(34, 211, 238, 0.45);",
-      "glow": "rgba(34, 211, 238, 0.65);",
+      "color": "#00b8db",
+      "glow": "#00d3f3",
       "bondOrder": 1
     }
   ]
