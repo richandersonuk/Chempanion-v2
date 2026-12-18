@@ -55,8 +55,8 @@ const getAppletFromLocation = () => {
 // At most MAX_NAMED_UPDATES are named; any more are summarised as ", and more."
 const SITE_URL = 'https://chempanion.uk';
 // Ids not yet in the registry are skipped, so sibling applets can be listed before they merge.
-// Most recent first: gap applets #10, #9, #8 and #7 (Dec 2026).
-const LATEST_UPDATE_IDS = ['ram-isotopes', 'rates-graphs', 'photon-spectra', 'ionisation-energy'];
+// Most recent first: Photochlorination lab (external), then gap applets #10, #9 and #8 (Dec 2026).
+const LATEST_UPDATE_IDS = ['photochlorination-lab', 'ram-isotopes', 'rates-graphs', 'photon-spectra'];
 const MAX_NAMED_UPDATES = 4;
 
 const LatestUpdatesText = ({ onNavigate }) => {
@@ -72,8 +72,10 @@ const LatestUpdatesText = ({ onNavigate }) => {
         <React.Fragment key={a.id}>
           {i > 0 && (i === shown.length - 1 && !more ? ' and ' : ', ')}
           <a
-            href={`${SITE_URL}/?applet=${a.id}`}
-            onClick={(e) => { e.preventDefault(); onNavigate(a.id); }}
+            href={a.isExternal ? a.url : `${SITE_URL}/?applet=${a.id}`}
+            {...(a.isExternal
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : { onClick: (e) => { e.preventDefault(); onNavigate(a.id); } })}
             className="font-black text-[#326fa0] underline decoration-[#326fa0]/40 underline-offset-2 hover:decoration-[#326fa0]"
           >
             {a.label}

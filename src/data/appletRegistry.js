@@ -91,6 +91,7 @@ export const APPLETS = [
   { id: 'maxwell-boltzmann', label: 'Maxwell–Boltzmann & Collision Theory', short: 'Maxwell–Boltzmann', unit: 'Unit 2.2', icon: '📊', desc: 'Explore molecular energy distributions, temperature shifts, catalysts, and WJEC collision explanations.', component: MaxwellBoltzmann, targetMastery: 8 },
   { id: 'iupac-isomerism', label: 'IUPAC Naming & E/Z Isomerism', short: 'IUPAC & E/Z', unit: 'Unit 2.4', icon: '🧪', desc: 'Apply IUPAC nomenclature rules, classify structural isomers, and assign CIP E/Z priorities.', component: IupacIsomerism, targetMastery: 10 },
   { id: 'mechanisms-unit2', label: 'AS Organic Mechanisms', short: 'AS Mechanisms', unit: 'Unit 2.5 / 2.6', icon: '🏹', desc: 'Master fundamental alkene addition and substitution dipoles and arrows.', component: MechanismUnit2, targetMastery: 5 },
+  { id: 'photochlorination-lab', label: 'Photochlorination of Alkanes', short: 'Photochlorination', unit: 'Unit 2.5', icon: '☀️', desc: 'Standalone interactive lab on the radical substitution of alkanes by chlorine in UV light: initiation, propagation and termination.', isExternal: true, url: 'https://photochlorination.chempanion.uk/' },
 
   // Unit 3
   { id: 'cell-potentials', label: 'Standard Cell Potentials', short: 'Cell Potentials', unit: 'Unit 3.1', icon: '🔋', desc: 'Determine overall standard cell EMF from half-equation standard potentials.', component: CellPotentials, targetMastery: 10 },
